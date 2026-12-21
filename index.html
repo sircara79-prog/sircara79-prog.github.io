@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1013">
+<title>쇼츠 큐레이션 — 웹 테스트</title>
+<style>
+:root {
+  --bg: #0E1013;
+  --bg-2: #15181D;
+  --line: #232832;
+  --text: #F2F4F8;
+  --muted: #AAB2BF;
+  --accent: #2C63D6;
+  --accent-ink: #A9C1F8;
+  --f28: 28px; --f22: 22px; --f20: 20px; --f18: 18px; --f16: 16px; --f14: 14px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: #07080A; color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: flex; justify-content: center;
+  overflow: hidden;
+}
+button { font: inherit; -webkit-tap-highlight-color: transparent; }
+a { -webkit-tap-highlight-color: transparent; }
+
+#app {
+  position: relative; width: 100%; height: 100dvh; display: flex; flex-direction: column;
+  background: var(--bg); overflow: hidden;
+}
+@media (min-width: 480px) {
+  body { align-items: center; }
+  #app { max-width: 420px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+}
+
+/* ── 상단 앱바 ── */
+.appbar { flex: none; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; }
+.appbar .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.appbar h1 { margin: 0; font-size: var(--f20); font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.sample-chip {
+  font-size: var(--f14); font-weight: 600; color: #D7DEEE; line-height: 1.2;
+  border: 1px solid #47526A; border-radius: 999px; padding: 4px 11px; white-space: nowrap;
+}
+.notice { margin: 6px 0 0; font-size: var(--f14); line-height: 1.35; color: var(--muted); }
+
+/* ── 키워드 칩 줄 ── */
+.kwrow { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px 4px 8px 16px; }
+.kwscroll {
+  flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto;
+  padding: 0 4px 0 0; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.kwscroll::-webkit-scrollbar { display: none; }
+.kw {
+  flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid #333C4C; background: transparent; color: #D3D9E4;
+  font-size: var(--f14); font-weight: 600; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center;
+  transition: background .15s, color .15s, border-color .15s, transform .1s;
+}
+.kw:active { transform: scale(.97); background: rgba(255,255,255,.07); }
+.kw[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.iconbtn {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  background: transparent; border: 0; border-radius: 50%; color: #D3D9E4; cursor: pointer;
+}
+.iconbtn:active { background: rgba(255,255,255,.08); }
+.iconbtn svg { width: 24px; height: 24px; display: block; }
+
+/* ── 검색 ── */
+.searchbar { flex: none; padding: 0 16px 10px; }
+.field {
+  display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 2px 0 12px;
+  background: var(--bg-2); border: 1px solid #3A4354; border-radius: 12px;
+}
+.field > svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
+.field input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent;
+  color: var(--text); font: inherit; font-size: var(--f16); padding: 0;
+}
+.field input::placeholder { color: #8C95A5; }
+.field input::-webkit-search-cancel-button { display: none; }
+
+/* ── 본문 ── */
+.main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.feed {
+  flex: 1; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain;
+  scrollbar-width: none; background: var(--bg);
+}
+.feed::-webkit-scrollbar { display: none; }
+.card {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  scroll-snap-align: start; scroll-snap-stop: always; background: var(--bg-2); isolation: isolate;
+}
+.thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; user-select: none; }
+.player-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1;
+  display: block; background: #000;
+}
+.shade {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(180deg, rgba(10,12,15,.50) 0%, rgba(10,12,15,0) 24%, rgba(10,12,15,0) 42%, rgba(10,12,15,.55) 66%, rgba(10,12,15,.88) 84%, rgba(10,12,15,.96) 100%);
+}
+.badge-today {
+  position: absolute; top: 16px; left: 16px; z-index: 3;
+  background: var(--accent); color: #fff; font-size: var(--f14); font-weight: 700;
+  padding: 7px 12px; border-radius: 999px; line-height: 1.2;
+}
+#feed[data-filtered="true"] .badge-today { display: none; }
+
+.play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
+  width: 56px; height: 56px; padding: 0; border-radius: 50%;
+  background: rgba(14,16,19,.52); border: 1.5px solid rgba(255,255,255,.85);
+  display: grid; place-items: center; color: #fff; text-decoration: none; cursor: pointer;
+  transition: transform .12s ease, background .12s ease;
+}
+.play svg { width: 24px; height: 24px; margin-left: 3px; display: block; }
+.play:active { transform: translate(-50%, -50%) scale(.92); background: rgba(44,99,214,.88); }
+.card.is-active .play { display: none; }
+
+.sound-badge {
+  position: absolute; top: 16px; right: 16px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.38); background: rgba(14,16,19,.78);
+  color: #fff; font-size: var(--f14); font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap;
+}
+.sound-badge svg { width: 18px; height: 18px; display: block; }
+.sound-badge:active { background: rgba(44,99,214,.9); }
+
+.card-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: flex-end; gap: 6px; padding: 0 8px 12px 16px; }
+.textcol { flex: 1; min-width: 0; }
+.card h2 {
+  margin: 0; font-size: var(--f22); line-height: 1.24; font-weight: 700; letter-spacing: -.015em; color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.channel { margin: 8px 0 0; font-size: var(--f14); line-height: 1.3; color: #E2E6EE; font-weight: 500; }
+.meta { margin: 2px 0 0; font-size: var(--f14); line-height: 1.3; color: #C6CDDA; }
+.why { margin: 8px 0 0; font-size: var(--f14); line-height: 1.35; color: #DCE4F7; }
+.why b { color: var(--accent-ink); font-weight: 700; }
+.yt-open {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: 2px;
+  font-size: var(--f14); font-weight: 600; color: var(--accent-ink); text-decoration: none;
+}
+.yt-open:active { opacity: .75; }
+
+.rail { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.act {
+  width: 48px; min-height: 44px; padding: 6px 0; border: 0; border-radius: 12px; background: transparent;
+  color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.act svg { width: 24px; height: 24px; display: block; }
+.act:active { background: rgba(255,255,255,.12); }
+.act-num { font-size: var(--f14); line-height: 1.1; font-weight: 600; color: #E7EBF3; }
+.save-btn.is-saved { color: var(--accent-ink); }
+.save-btn.is-saved svg { fill: currentColor; }
+.save-btn.is-saved .act-num { color: var(--accent-ink); }
+
+.mute-btn { display: none; width: 56px; }
+.card.is-active .mute-btn { display: flex; }
+.mute-btn .ico-sound { display: none; }
+.mute-btn.is-unmuted .ico-muted { display: none; }
+.mute-btn.is-unmuted .ico-sound { display: block; }
+.mute-btn.is-unmuted { color: var(--accent-ink); }
+.act-label { font-size: 12px; line-height: 1.15; font-weight: 600; color: #E7EBF3; text-align: center; white-space: nowrap; letter-spacing: -.02em; }
+
+.feed .empty { height: 100%; }
+
+/* ── 저장 탭 ── */
+#view-saved { overflow-y: auto; background: var(--bg); display: block; }
+.saved-head { display: flex; align-items: baseline; gap: 10px; padding: 18px 16px 8px; }
+.saved-head h2 { margin: 0; font-size: var(--f20); font-weight: 700; }
+.saved-head .count { font-size: var(--f28); font-weight: 700; line-height: 1; color: var(--accent-ink); }
+.saved-list { list-style: none; margin: 0; padding: 0 8px 16px; }
+.saved-item { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #1A1E26; }
+.saved-item:last-child { border-bottom: 0; }
+.saved-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 8px; min-height: 72px; color: inherit; text-decoration: none; border-radius: 12px; }
+.saved-link:active { background: rgba(255,255,255,.06); }
+.saved-thumb { flex: none; width: 54px; height: 96px; object-fit: cover; border-radius: 8px; background: var(--line); display: block; }
+.saved-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.saved-title {
+  font-size: var(--f16); font-weight: 600; line-height: 1.3; color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.saved-sub { font-size: var(--f14); line-height: 1.35; color: var(--muted); }
+.saved-remove { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--accent-ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.saved-remove svg { width: 24px; height: 24px; }
+.saved-remove:active { background: rgba(255,255,255,.08); }
+
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 64px 24px; }
+.empty-title { margin: 0; font-size: var(--f18); font-weight: 600; color: #E7EBF3; }
+.empty-sub { margin: 0; font-size: var(--f14); color: var(--muted); }
+
+/* ── 하단 탭바 ── */
+.tabbar { flex: none; display: flex; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
+.tab {
+  flex: 1; min-height: 56px; padding: 6px 0 8px; border: 0; background: transparent; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  color: #8E97A8; font-size: var(--f14); font-weight: 600;
+}
+.tab svg { width: 24px; height: 24px; display: block; }
+.tab[aria-selected="true"] { color: var(--accent-ink); }
+.tab:active { background: rgba(255,255,255,.05); }
+
+/* ── 시트·토스트 ── */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+.sheet {
+  width: 100%; max-width: 420px; background: var(--bg-2); border-top: 1px solid #2A3040;
+  border-radius: 16px 16px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+}
+.sheet h2 { margin: 0 0 10px; font-size: var(--f18); font-weight: 700; line-height: 1.35; }
+.sheet p { margin: 0 0 8px; font-size: var(--f14); line-height: 1.6; color: #C7CEDB; }
+.sheet-meta { color: #E7EBF3 !important; font-weight: 600; }
+.sheet-link {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 8px;
+  border: 1px solid #47526A; border-radius: 12px; color: var(--accent-ink); font-size: var(--f16);
+  font-weight: 600; text-decoration: none;
+}
+.sheet-link:active { background: rgba(255,255,255,.06); }
+.sheet-close { margin-top: 10px; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-size: var(--f16); font-weight: 600; cursor: pointer; }
+.sheet-close:active { filter: brightness(.9); }
+
+.toast {
+  position: absolute; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  max-width: calc(100% - 32px); padding: 10px 14px; border-radius: 10px; background: #232B3B; color: var(--text);
+  font-size: var(--f14); line-height: 1.4; text-align: center; z-index: 40; pointer-events: none;
+  opacity: 0; transition: opacity .18s ease;
+}
+.toast.show { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="appbar">
+    <div class="bar">
+      <h1>쇼츠 큐레이션</h1>
+      <span class="sample-chip">웹 테스트</span>
+    </div>
+    <p class="notice">카드 안에서 실제 유튜브 쇼츠가 바로 재생돼요</p>
+  </header>
+
+  <div class="kwrow">
+    <div class="kwscroll" id="kwScroll" role="group" aria-label="키워드"><button class="kw" type="button" data-topic="전체" aria-pressed="true">전체</button><button class="kw" type="button" data-topic="요리" aria-pressed="false">요리</button><button class="kw" type="button" data-topic="반도체" aria-pressed="false">반도체</button><button class="kw" type="button" data-topic="낚시" aria-pressed="false">낚시</button><button class="kw" type="button" data-topic="헬스" aria-pressed="false">헬스</button></div>
+    <button class="iconbtn" id="searchBtn" type="button" aria-label="검색" aria-expanded="false" aria-controls="searchBar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></svg></button>
+  </div>
+
+  <div class="searchbar" id="searchBar" hidden>
+    <div class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+      <input id="searchInput" type="search" placeholder="제목·채널 검색" enterkeyhint="search" autocomplete="off" aria-label="제목·채널 검색">
+      <button class="iconbtn" id="searchClose" type="button" aria-label="검색 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+
+  <main class="main">
+    <section class="view" id="view-feed" aria-label="피드">
+      <div class="feed" id="feed" data-current="s01">
+    <article class="card" data-id="s01" data-video="iZyofxQlJ2k" data-title="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음" data-topic="요리" data-search="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음 다솔쿠 dasol coo 요리 김치찌개 레시피 shorts">
+      <span class="badge-today">오늘의 한 개</span>
+      <img class="thumb" src="thumb01.jpg" alt="" draggable="false" fetchpriority="high">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음 — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음</h2>
+          <p class="channel">다솔쿠 DASOL COO · 요리</p>
+          <p class="meta">조회수 528만회 · 1년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 김치찌개 레시피 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=iZyofxQlJ2k" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s04" data-video="bpxHb61Y328" data-title="반도체 설명 이렇게 쉬워도 되나… HBM 한 번에 이해하기 #shorts" data-topic="반도체" data-search="반도체 설명 이렇게 쉬워도 되나… hbm 한 번에 이해하기 #shorts 삼성전자 반도체 뉴스룸 반도체 hbm 반도체 설명 shorts">
+      <img class="thumb" src="thumb04.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="반도체 설명 이렇게 쉬워도 되나… HBM 한 번에 이해하기 #shorts — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>반도체 설명 이렇게 쉬워도 되나… HBM 한 번에 이해하기 #shorts</h2>
+          <p class="channel">삼성전자 반도체 뉴스룸 · 반도체</p>
+          <p class="meta">조회수 2.8만회 · 8개월 전</p>
+          <p class="why"><b>찾은 검색어</b> · HBM 반도체 설명 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=bpxHb61Y328" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s07" data-video="XTuKk2HZCBM" data-title="옥수수 확실하게 끼우는 방법! 붕어 낚시 할때 옥수수 제대로 끼우는 방법" data-topic="낚시" data-search="옥수수 확실하게 끼우는 방법! 붕어 낚시 할때 옥수수 제대로 끼우는 방법 미라클 낚시 초보 붕어 낚시 shorts">
+      <img class="thumb" src="thumb07.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="옥수수 확실하게 끼우는 방법! 붕어 낚시 할때 옥수수 제대로 끼우는 방법 — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>옥수수 확실하게 끼우는 방법! 붕어 낚시 할때 옥수수 제대로 끼우는 방법</h2>
+          <p class="channel">미라클 · 낚시</p>
+          <p class="meta">조회수 74만회 · 1년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 초보 붕어 낚시 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=XTuKk2HZCBM" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s10" data-video="9rQYZvWYscg" data-title="계단오르기 제대로 하려면 이렇게 하세요! #shorts" data-topic="헬스" data-search="계단오르기 제대로 하려면 이렇게 하세요! #shorts 빅퀘스천 big questions 헬스 계단 오르기 자세 shorts">
+      <img class="thumb" src="thumb10.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="계단오르기 제대로 하려면 이렇게 하세요! #shorts — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>계단오르기 제대로 하려면 이렇게 하세요! #shorts</h2>
+          <p class="channel">빅퀘스천 Big Questions · 헬스</p>
+          <p class="meta">조회수 101만회 · 2년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 계단 오르기 자세 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=9rQYZvWYscg" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s02" data-video="IAFX5dU80nQ" data-title="감자로만 바삭한 감자전 만들기" data-topic="요리" data-search="감자로만 바삭한 감자전 만들기 리틀식탁 little table 요리 감자전 레시피 shorts">
+      <img class="thumb" src="thumb02.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="감자로만 바삭한 감자전 만들기 — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>감자로만 바삭한 감자전 만들기</h2>
+          <p class="channel">리틀식탁 Little Table · 요리</p>
+          <p class="meta">조회수 564만회 · 3년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 감자전 레시피 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=IAFX5dU80nQ" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s05" data-video="d1dP13B15SY" data-title="모래가 반도체가 된다고? 웨이퍼 제조 한 방 정리! #shorts" data-topic="반도체" data-search="모래가 반도체가 된다고? 웨이퍼 제조 한 방 정리! #shorts 삼성전자 반도체 뉴스룸 반도체 웨이퍼 반도체 공정 shorts">
+      <img class="thumb" src="thumb05.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="모래가 반도체가 된다고? 웨이퍼 제조 한 방 정리! #shorts — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>모래가 반도체가 된다고? 웨이퍼 제조 한 방 정리! #shorts</h2>
+          <p class="channel">삼성전자 반도체 뉴스룸 · 반도체</p>
+          <p class="meta">조회수 9.9만회 · 2년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 웨이퍼 반도체 공정 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=d1dP13B15SY" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s08" data-video="ds1X3-S1uGY" data-title="초간단 낚시바늘 매듭 법!실전 10초컷~초보도 쉽게" data-topic="낚시" data-search="초간단 낚시바늘 매듭 법!실전 10초컷~초보도 쉽게 1억낚시광 낚시 낚시 바늘 교체 방법 shorts">
+      <img class="thumb" src="thumb08.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="초간단 낚시바늘 매듭 법!실전 10초컷~초보도 쉽게 — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>초간단 낚시바늘 매듭 법!실전 10초컷~초보도 쉽게</h2>
+          <p class="channel">1억낚시광 · 낚시</p>
+          <p class="meta">조회수 23만회 · 2년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 낚시 바늘 교체 방법 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=ds1X3-S1uGY" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s11" data-video="X0gS_vDX7cA" data-title="스쿼트할 때 무릎이 아픈이유" data-topic="헬스" data-search="스쿼트할 때 무릎이 아픈이유 모멘트핏 록코치 헬스 스쿼트 무릎 통증 자세 shorts">
+      <img class="thumb" src="thumb11.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="스쿼트할 때 무릎이 아픈이유 — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>스쿼트할 때 무릎이 아픈이유</h2>
+          <p class="channel">모멘트핏 록코치 · 헬스</p>
+          <p class="meta">조회수 121만회 · 2년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 스쿼트 무릎 통증 자세 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=X0gS_vDX7cA" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s03" data-video="Gktl_orbcp8" data-title="5분도 안걸리는 간장계란밥" data-topic="요리" data-search="5분도 안걸리는 간장계란밥 리틀식탁 little table 요리 간장 계란밥 레시피 shorts">
+      <img class="thumb" src="thumb03.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="5분도 안걸리는 간장계란밥 — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>5분도 안걸리는 간장계란밥</h2>
+          <p class="channel">리틀식탁 Little Table · 요리</p>
+          <p class="meta">조회수 766만회 · 2년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 간장 계란밥 레시피 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=Gktl_orbcp8" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s06" data-video="tZLN2ymmcoU" data-title="메모리 반도체 가격 이때까지 오를 겁니다 #반도체 #HBM #삼성전자 #반도체주식 #반도체전망 #고영민연구원" data-topic="반도체" data-search="메모리 반도체 가격 이때까지 오를 겁니다 #반도체 #hbm #삼성전자 #반도체주식 #반도체전망 #고영민연구원 와이스트릿 - 지식과 자산의 복리효과 반도체 메모리 반도체 가격 shorts">
+      <img class="thumb" src="thumb06.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="메모리 반도체 가격 이때까지 오를 겁니다 #반도체 #HBM #삼성전자 #반도체주식 #반도체전망 #고영민연구원 — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>메모리 반도체 가격 이때까지 오를 겁니다 #반도체 #HBM #삼성전자 #반도체주식 #반도체전망 #고영민연구원</h2>
+          <p class="channel">와이스트릿 - 지식과 자산의 복리효과 · 반도체</p>
+          <p class="meta">조회수 1.8만회 · 3개월 전</p>
+          <p class="why"><b>찾은 검색어</b> · 메모리 반도체 가격 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=tZLN2ymmcoU" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s09" data-video="X5mGIhANoZA" data-title="초보가 배스를 낚을 때🐟" data-topic="낚시" data-search="초보가 배스를 낚을 때🐟 내용있네 낚시 배스 낚시 shorts">
+      <img class="thumb" src="thumb09.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="초보가 배스를 낚을 때🐟 — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>초보가 배스를 낚을 때🐟</h2>
+          <p class="channel">내용있네 · 낚시</p>
+          <p class="meta">조회수 9.6만회 · 1년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 배스 낚시 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=X5mGIhANoZA" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-id="s12" data-video="tLP4k0JKI8Q" data-title="푸쉬업 정자세 배우기 (4가지만 기억하세요) #Shorts" data-topic="헬스" data-search="푸쉬업 정자세 배우기 (4가지만 기억하세요) #shorts 권일황tv - fitness 헬스 팔굽혀펴기 자세 교정 shorts">
+      <img class="thumb" src="thumb12.jpg" alt="" draggable="false">
+      <div class="shade" aria-hidden="true"></div>
+      <button class="play" type="button" aria-label="푸쉬업 정자세 배우기 (4가지만 기억하세요) #Shorts — 카드 안에서 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg></button>
+      <button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><span>무음 재생 중 · 소리 켜기</span></button>
+      <div class="card-bottom">
+        <div class="textcol">
+          <h2>푸쉬업 정자세 배우기 (4가지만 기억하세요) #Shorts</h2>
+          <p class="channel">권일황TV - Fitness · 헬스</p>
+          <p class="meta">조회수 266만회 · 4년 전</p>
+          <p class="why"><b>찾은 검색어</b> · 팔굽혀펴기 자세 교정 shorts</p>
+          <a class="yt-open" href="https://www.youtube.com/watch?v=tLP4k0JKI8Q" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rail">
+          <button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기"><svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg><svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg><span class="act-label">소리 켜기</span></button>
+          <button class="act save-btn" type="button" aria-pressed="false" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg></button>
+          <button class="act share-btn" type="button" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg></button>
+          <button class="act info-btn" type="button" aria-label="정보"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg></button>
+        </div>
+      </div>
+    </article>
+        <div class="empty" id="feedEmpty" hidden>
+          <p class="empty-title">조건에 맞는 영상이 없어요</p>
+          <p class="empty-sub">다른 키워드나 검색어로 찾아보세요</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-saved" aria-label="저장" hidden>
+      <div class="saved-head">
+        <h2>저장한 영상</h2>
+        <span class="count" id="savedCount" aria-live="polite">0</span>
+      </div>
+      <ul class="saved-list" id="savedList" hidden>
+      <li class="saved-item" data-id="s01" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=iZyofxQlJ2k" target="_blank" rel="noopener" aria-label="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음 — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb01.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음</span>
+            <span class="saved-sub">요리 · 다솔쿠 DASOL COO</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s04" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=bpxHb61Y328" target="_blank" rel="noopener" aria-label="반도체 설명 이렇게 쉬워도 되나… HBM 한 번에 이해하기 #shorts — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb04.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">반도체 설명 이렇게 쉬워도 되나… HBM 한 번에 이해하기 #shorts</span>
+            <span class="saved-sub">반도체 · 삼성전자 반도체 뉴스룸</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s07" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=XTuKk2HZCBM" target="_blank" rel="noopener" aria-label="옥수수 확실하게 끼우는 방법! 붕어 낚시 할때 옥수수 제대로 끼우는 방법 — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb07.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">옥수수 확실하게 끼우는 방법! 붕어 낚시 할때 옥수수 제대로 끼우는 방법</span>
+            <span class="saved-sub">낚시 · 미라클</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s10" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=9rQYZvWYscg" target="_blank" rel="noopener" aria-label="계단오르기 제대로 하려면 이렇게 하세요! #shorts — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb10.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">계단오르기 제대로 하려면 이렇게 하세요! #shorts</span>
+            <span class="saved-sub">헬스 · 빅퀘스천 Big Questions</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s02" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=IAFX5dU80nQ" target="_blank" rel="noopener" aria-label="감자로만 바삭한 감자전 만들기 — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb02.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">감자로만 바삭한 감자전 만들기</span>
+            <span class="saved-sub">요리 · 리틀식탁 Little Table</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s05" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=d1dP13B15SY" target="_blank" rel="noopener" aria-label="모래가 반도체가 된다고? 웨이퍼 제조 한 방 정리! #shorts — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb05.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">모래가 반도체가 된다고? 웨이퍼 제조 한 방 정리! #shorts</span>
+            <span class="saved-sub">반도체 · 삼성전자 반도체 뉴스룸</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s08" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=ds1X3-S1uGY" target="_blank" rel="noopener" aria-label="초간단 낚시바늘 매듭 법!실전 10초컷~초보도 쉽게 — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb08.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">초간단 낚시바늘 매듭 법!실전 10초컷~초보도 쉽게</span>
+            <span class="saved-sub">낚시 · 1억낚시광</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s11" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=X0gS_vDX7cA" target="_blank" rel="noopener" aria-label="스쿼트할 때 무릎이 아픈이유 — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb11.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">스쿼트할 때 무릎이 아픈이유</span>
+            <span class="saved-sub">헬스 · 모멘트핏 록코치</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s03" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=Gktl_orbcp8" target="_blank" rel="noopener" aria-label="5분도 안걸리는 간장계란밥 — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb03.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">5분도 안걸리는 간장계란밥</span>
+            <span class="saved-sub">요리 · 리틀식탁 Little Table</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s06" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=tZLN2ymmcoU" target="_blank" rel="noopener" aria-label="메모리 반도체 가격 이때까지 오를 겁니다 #반도체 #HBM #삼성전자 #반도체주식 #반도체전망 #고영민연구원 — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb06.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">메모리 반도체 가격 이때까지 오를 겁니다 #반도체 #HBM #삼성전자 #반도체주식 #반도체전망 #고영민연구원</span>
+            <span class="saved-sub">반도체 · 와이스트릿 - 지식과 자산의 복리효과</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s09" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=X5mGIhANoZA" target="_blank" rel="noopener" aria-label="초보가 배스를 낚을 때🐟 — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb09.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">초보가 배스를 낚을 때🐟</span>
+            <span class="saved-sub">낚시 · 내용있네</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      <li class="saved-item" data-id="s12" hidden>
+        <a class="saved-link" href="https://www.youtube.com/watch?v=tLP4k0JKI8Q" target="_blank" rel="noopener" aria-label="푸쉬업 정자세 배우기 (4가지만 기억하세요) #Shorts — 피드에서 열어 재생">
+          <img class="saved-thumb" src="thumb12.jpg" alt="" loading="lazy">
+          <span class="saved-text">
+            <span class="saved-title">푸쉬업 정자세 배우기 (4가지만 기억하세요) #Shorts</span>
+            <span class="saved-sub">헬스 · 권일황TV - Fitness</span>
+          </span>
+        </a>
+        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>
+      </ul>
+      <div class="empty" id="savedEmpty">
+        <p class="empty-title">저장한 영상이 없어요</p>
+        <p class="empty-sub">피드에서 북마크 아이콘을 눌러 저장해 보세요</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="하단 탭">
+    <button class="tab" id="tabFeed" type="button" role="tab" aria-selected="true" aria-controls="view-feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.6"/><path d="M10.2 8.8v6.4l5.2-3.2z" fill="currentColor" stroke="none"/></svg><span>피드</span></button>
+    <button class="tab" id="tabSaved" type="button" role="tab" aria-selected="false" aria-controls="view-saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg><span>저장</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle">실제 유튜브 쇼츠예요</h2>
+    <p class="sheet-meta" id="sheetMeta"></p>
+    <p>제목과 채널명은 유튜브 oEmbed에서 확인한 실제 정보이고, 조회수와 게시 시점은 유튜브 쇼츠 검색 결과에 표시된 값이에요.</p>
+    <p>브라우저 자동재생 정책 때문에 카드 안에서는 무음으로 시작해요. 카드 우측의 ‘소리 켜기’ 버튼이나 유튜브 플레이어 컨트롤로 소리를 켤 수 있어요.</p>
+    <a class="sheet-link" id="sheetLink" href="#" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+    <button class="sheet-close" id="sheetClose" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var feed = document.getElementById('feed');
+  var feedEmpty = document.getElementById('feedEmpty');
+  var searchBar = document.getElementById('searchBar');
+  var searchBtn = document.getElementById('searchBtn');
+  var searchInput = document.getElementById('searchInput');
+  var searchClose = document.getElementById('searchClose');
+  var viewFeed = document.getElementById('view-feed');
+  var viewSaved = document.getElementById('view-saved');
+  var tabFeed = document.getElementById('tabFeed');
+  var tabSaved = document.getElementById('tabSaved');
+  var savedList = document.getElementById('savedList');
+  var savedEmpty = document.getElementById('savedEmpty');
+  var savedCount = document.getElementById('savedCount');
+  var toast = document.getElementById('toast');
+  var backdrop = document.getElementById('sheetBackdrop');
+  var sheetClose = document.getElementById('sheetClose');
+  var sheetTitle = document.getElementById('sheetTitle');
+  var sheetMeta = document.getElementById('sheetMeta');
+  var sheetLink = document.getElementById('sheetLink');
+  var kwButtons = Array.prototype.slice.call(document.querySelectorAll('.kw'));
+
+  var state = { topic: '전체', query: '', tab: 'feed' };
+  var savedCache = {};
+  var activeCard = null;
+  var scrollTimer = null;
+  var suppressUntil = 0;
+  var feedScroll = 0;
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ── 저장 ── */
+  function applySavedUI() {
+    savedCache = {};
+    var n = 0;
+    cards.forEach(function (c) {
+      var id = c.dataset.id;
+      var on = store.get('s|' + id) === '1';
+      savedCache[id] = on;
+      if (on) n++;
+      var b = c.querySelector('.save-btn');
+      b.classList.toggle('is-saved', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? '저장 해제' : '저장');
+      var li = document.querySelector('.saved-item[data-id="' + id + '"]');
+      if (li) li.hidden = !on;
+    });
+    savedCount.textContent = String(n);
+    savedList.hidden = n === 0;
+    savedEmpty.hidden = n > 0;
+  }
+
+  function toggleSave(id) {
+    if (store.get('s|' + id) === '1') store.remove('s|' + id);
+    else store.set('s|' + id, '1');
+    applySavedUI();
+    showToast(store.get('s|' + id) === '1' ? '저장했어요' : '저장을 해제했어요');
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 피드 / 스크롤 ── */
+  function visibleCards() {
+    return cards.filter(function (c) { return !c.hidden; });
+  }
+
+  function currentCard() {
+    var h = feed.clientHeight;
+    if (!h) return null;
+    var vis = visibleCards();
+    if (!vis.length) return null;
+    var idx = Math.round(feed.scrollTop / h);
+    if (idx < 0) idx = 0;
+    if (idx >= vis.length) idx = vis.length - 1;
+    return vis[idx];
+  }
+
+  function updateCurrent() {
+    var c = currentCard();
+    if (!c) return;
+    var prev = feed.dataset.current;
+    feed.dataset.current = c.dataset.id;
+    if (prev !== c.dataset.id) {
+      // moved to another card mid-scroll → stop the previous iframe right away
+      deactivateAll();
+    }
+  }
+
+  function suppressScrollFor(ms) {
+    suppressUntil = Date.now() + (ms || 250);
+    if (scrollTimer) { clearTimeout(scrollTimer); scrollTimer = null; }
+  }
+
+  function onScroll() {
+    window.requestAnimationFrame(updateCurrent);
+    if (Date.now() < suppressUntil) return;
+    if (scrollTimer) clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () {
+      scrollTimer = null;
+      if (state.tab !== 'feed' || Date.now() < suppressUntil) return;
+      var c = currentCard();
+      if (c && activeCard !== c) activateCard(c);
+    }, 200);
+  }
+
+  /* ── 유튜브 iframe 재생 ── */
+  function embedUrl(vid) {
+    var url = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=' + vid + '&enablejsapi=1';
+    try {
+      if (location.origin && location.origin !== 'null') url += '&origin=' + encodeURIComponent(location.origin);
+    } catch (e) {}
+    return url;
+  }
+
+  function activateCard(card) {
+    if (!card || card.hidden || state.tab !== 'feed') return;
+    if (activeCard === card) return;
+    deactivateAll();
+    activeCard = card;
+    var vid = card.dataset.video;
+    var frame = document.createElement('iframe');
+    frame.className = 'player-frame';
+    frame.src = embedUrl(vid);
+    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('frameborder', '0');
+    frame.setAttribute('title', card.dataset.title + ' — 유튜브 쇼츠');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    var shade = card.querySelector('.shade');
+    card.insertBefore(frame, shade);
+    card.classList.add('is-active');
+    card.dataset.muted = '1';
+    syncMuteUI(card);
+  }
+
+  function deactivateAll() {
+    var frames = document.querySelectorAll('.player-frame');
+    for (var i = 0; i < frames.length; i++) {
+      var f = frames[i];
+      if (f.parentNode) f.parentNode.removeChild(f);
+    }
+    cards.forEach(function (c) {
+      if (c.classList.contains('is-active')) {
+        c.classList.remove('is-active');
+        c.dataset.muted = '1';
+        syncMuteUI(c);
+      }
+    });
+    activeCard = null;
+  }
+
+  function postCommand(card, func, args) {
+    var f = card.querySelector('.player-frame');
+    if (f && f.contentWindow) {
+      try {
+        f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
+      } catch (e) {}
+    }
+  }
+
+  function syncMuteUI(card) {
+    var active = card.classList.contains('is-active');
+    var muted = card.dataset.muted !== '0';
+    var mb = card.querySelector('.mute-btn');
+    var sb = card.querySelector('.sound-badge');
+    if (mb) {
+      mb.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      mb.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
+      mb.classList.toggle('is-unmuted', active && !muted);
+      var lab = mb.querySelector('.act-label');
+      if (lab) lab.textContent = muted ? '소리 켜기' : '소리 끄기';
+    }
+    if (sb) sb.hidden = !(active && muted);
+  }
+
+  function setMuted(card, muted) {
+    if (!card || activeCard !== card) return;
+    card.dataset.muted = muted ? '1' : '0';
+    postCommand(card, muted ? 'mute' : 'unMute', []);
+    syncMuteUI(card);
+    showToast(muted ? '무음으로 돌렸어요' : '소리를 켰어요');
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://www.youtube.com') return;
+    if (typeof e.data !== 'string') return;
+    try {
+      var d = JSON.parse(e.data);
+      if (d && d.event === 'infoDelivery' && d.info && typeof d.info.muted === 'boolean' && activeCard) {
+        var m = d.info.muted ? '1' : '0';
+        if (activeCard.dataset.muted !== m) {
+          activeCard.dataset.muted = m;
+          syncMuteUI(activeCard);
+        }
+      }
+    } catch (err) {}
+  }, false);
+
+  /* ── 필터 / 검색 ── */
+  function applyFilter() {
+    var q = state.query.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (c) {
+      var topicOk = state.topic === '전체' || c.dataset.topic === state.topic;
+      var queryOk = !q || c.dataset.search.indexOf(q) !== -1;
+      var show = topicOk && queryOk;
+      c.hidden = !show;
+      if (show) visible++;
+    });
+    feedEmpty.hidden = visible > 0;
+    feed.dataset.filtered = (state.topic !== '전체' || q) ? 'true' : 'false';
+    suppressScrollFor(250);
+    deactivateAll();
+    feed.scrollTop = 0;
+    updateCurrent();
+  }
+
+  kwButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.topic = btn.dataset.topic;
+      kwButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+
+  function openSearch() {
+    searchBar.hidden = false;
+    searchBtn.setAttribute('aria-expanded', 'true');
+    try { searchInput.focus(); } catch (e) {}
+  }
+  function closeSearch() {
+    searchBar.hidden = true;
+    searchBtn.setAttribute('aria-expanded', 'false');
+    searchInput.value = '';
+    state.query = '';
+    applyFilter();
+  }
+  searchBtn.addEventListener('click', function () {
+    if (searchBar.hidden) openSearch(); else closeSearch();
+  });
+  searchClose.addEventListener('click', closeSearch);
+  searchInput.addEventListener('input', function () {
+    state.query = searchInput.value;
+    applyFilter();
+  });
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSearch();
+    if (e.key === 'Enter') { try { searchInput.blur(); } catch (err) {} }
+  });
+
+  /* ── 탭 ── */
+  function setTab(tab) {
+    state.tab = tab;
+    var isFeed = tab === 'feed';
+    if (!isFeed) {
+      feedScroll = feed.scrollTop;
+      suppressScrollFor(100);
+      deactivateAll();
+    }
+    viewFeed.hidden = !isFeed;
+    viewSaved.hidden = isFeed;
+    tabFeed.setAttribute('aria-selected', isFeed ? 'true' : 'false');
+    tabSaved.setAttribute('aria-selected', isFeed ? 'false' : 'true');
+    if (isFeed) {
+      suppressScrollFor(250);
+      feed.scrollTop = feedScroll;
+      updateCurrent();
+    } else {
+      applySavedUI();
+    }
+  }
+  tabFeed.addEventListener('click', function () { setTab('feed'); });
+  tabSaved.addEventListener('click', function () { setTab('saved'); });
+
+  function openInFeed(id) {
+    var card = document.querySelector('.card[data-id="' + id + '"]');
+    if (!card) return;
+    if (card.hidden) {
+      state.topic = '전체';
+      state.query = '';
+      searchInput.value = '';
+      kwButtons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.topic === '전체' ? 'true' : 'false'); });
+      applyFilter();
+    }
+    if (state.tab !== 'feed') {
+      suppressScrollFor(100);
+      setTab('feed');
+    }
+    var vis = visibleCards();
+    var idx = vis.indexOf(card);
+    if (idx < 0) idx = 0;
+    suppressScrollFor(300);
+    feed.scrollTop = idx * feed.clientHeight;
+    updateCurrent();
+    activateCard(card);
+  }
+
+  /* ── 정보 시트 ── */
+  function openSheet(card) {
+    if (card) {
+      sheetTitle.textContent = card.dataset.title;
+      sheetMeta.textContent = card.querySelector('.channel').textContent + ' · ' + card.querySelector('.meta').textContent;
+      sheetLink.href = 'https://www.youtube.com/watch?v=' + card.dataset.video;
+    }
+    backdrop.hidden = false;
+    try { sheetClose.focus(); } catch (e) {}
+  }
+  function closeSheet() { backdrop.hidden = true; }
+  sheetClose.addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !backdrop.hidden) closeSheet(); });
+
+  /* ── 공유 ── */
+  function shareCard(card) {
+    var url = 'https://youtu.be/' + card.dataset.video;
+    var title = card.dataset.title;
+    if (navigator.share) {
+      try {
+        navigator.share({ title: title, url: url }).then(function () { showToast('공유 창을 열었어요'); }, function () {});
+        return;
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(url).then(function () { showToast('링크를 복사했어요 · ' + url); }, function () { showToast('유튜브 링크 · ' + url); });
+        return;
+      } catch (e) {}
+    }
+    showToast('유튜브 링크 · ' + url);
+  }
+
+  /* ── 클릭 처리 ── */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var muteBtn = t.closest('.mute-btn, .sound-badge');
+    if (muteBtn) {
+      var mc = muteBtn.closest('.card');
+      if (mc && activeCard === mc) setMuted(mc, mc.dataset.muted !== '1');
+      return;
+    }
+    var playBtn = t.closest('.play');
+    if (playBtn) {
+      activateCard(playBtn.closest('.card'));
+      return;
+    }
+    var saveBtn = t.closest('.save-btn');
+    if (saveBtn) { toggleSave(saveBtn.closest('.card').dataset.id); return; }
+    var removeBtn = t.closest('.saved-remove');
+    if (removeBtn) { toggleSave(removeBtn.closest('.saved-item').dataset.id); return; }
+    var savedLink = t.closest('.saved-link');
+    if (savedLink) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openInFeed(savedLink.closest('.saved-item').dataset.id);
+      return;
+    }
+    var shareBtn = t.closest('.share-btn');
+    if (shareBtn) { shareCard(shareBtn.closest('.card')); return; }
+    var infoBtn = t.closest('.info-btn');
+    if (infoBtn) { openSheet(infoBtn.closest('.card')); return; }
+  });
+
+  feed.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    suppressScrollFor(150);
+    updateCurrent();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) deactivateAll();
+  });
+
+  applySavedUI();
+  applyFilter();
+})();
+</script>
+</body>
+</html>
