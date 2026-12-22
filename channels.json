@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-22T18:39:27+09:00",
+ "generatedAt": "2026-12-22T20:07:15+09:00",
  "channels": [
   {
    "channelId": "UCJBNbKgRWvXCXDiXpKdFRHw",
    "handle": "@먹었음청년",
    "name": "먹었음 청년",
-   "subscribers": 7170,
+   "subscribers": 7200,
    "avatar": "avatar01.jpg",
    "url": "https://www.youtube.com/@먹었음청년"
   },
@@ -13,49 +13,49 @@
    "channelId": "UC7Bu26DgVoxjgGADIBOJvzQ",
    "handle": "@레시픽픽-r3j",
    "name": "레시픽픽",
-   "subscribers": 7010,
+   "subscribers": 7030,
    "avatar": "avatar02.jpg",
    "url": "https://www.youtube.com/@레시픽픽-r3j"
   },
   {
-   "channelId": "UClFNcQYqo6IHZ_z9b19sN2A",
-   "handle": "@CookMomHome-15",
-   "name": "조리사 엄마 집밥",
-   "subscribers": 3510,
+   "channelId": "UCKCqTx212-brzSM5g01oyqg",
+   "handle": "@mimiyory_720",
+   "name": "미미요리",
+   "subscribers": 1170,
    "avatar": "avatar03.jpg",
-   "url": "https://www.youtube.com/@CookMomHome-15"
-  },
-  {
-   "channelId": "UCFd7KBcBFoF9cewLYodA0og",
-   "handle": "@결집남레시피-ecome",
-   "name": "결국집밥은여기",
-   "subscribers": 120,
-   "avatar": "avatar04.jpg",
-   "url": "https://www.youtube.com/@결집남레시피-ecome"
+   "url": "https://www.youtube.com/@mimiyory_720"
   },
   {
    "channelId": "UCXzUO1DdbR0qvv8fjMlanQw",
    "handle": "@ramen_allin",
    "name": "라면올인",
    "subscribers": 19900,
-   "avatar": "avatar05.jpg",
+   "avatar": "avatar04.jpg",
    "url": "https://www.youtube.com/@ramen_allin"
-  },
-  {
-   "channelId": "UCf8Per_JwDf-2TpjoWqXykA",
-   "handle": "@건강비결-100s",
-   "name": "건강비결",
-   "subscribers": 27500,
-   "avatar": "avatar06.jpg",
-   "url": "https://www.youtube.com/@건강비결-100s"
   },
   {
    "channelId": "UC7fbKKlr3_puBA7LsfbI8Tg",
    "handle": "@da-ham26",
    "name": "다붕 dabung",
    "subscribers": 21000,
-   "avatar": "avatar07.jpg",
+   "avatar": "avatar05.jpg",
    "url": "https://www.youtube.com/@da-ham26"
+  },
+  {
+   "channelId": "UCMJ7zpeyOZh0Hgo8g7MjfTw",
+   "handle": "@gak9oo",
+   "name": "각구 gak9oo",
+   "subscribers": 8080,
+   "avatar": "avatar06.jpg",
+   "url": "https://www.youtube.com/@gak9oo"
+  },
+  {
+   "channelId": "UC5BkrTtCH6wlVF5QO2EhVEQ",
+   "handle": "@원뜰부부TV",
+   "name": "원뜰부부TV-집밥한끼!",
+   "subscribers": 24400,
+   "avatar": "avatar07.jpg",
+   "url": "https://www.youtube.com/@원뜰부부TV"
   },
   {
    "channelId": "UCg0DxEiVgVv7slJy5fC9E4g",
@@ -66,203 +66,171 @@
    "url": "https://www.youtube.com/@욱셰프"
   },
   {
-   "channelId": "UCu5wpV21vHGOijqQAia5Vvg",
-   "handle": "@Bing_oi",
-   "name": "빙이",
-   "subscribers": 73300,
-   "avatar": "avatar09.jpg",
-   "url": "https://www.youtube.com/@Bing_oi"
-  },
-  {
    "channelId": "UC5XuQ-xiWAB6f-qu6gJMDBQ",
    "handle": "@heungsamsfamily",
    "name": "흥삼이네 Heungsam's Family",
    "subscribers": 4010000,
-   "avatar": "avatar10.jpg",
+   "avatar": "avatar09.jpg",
    "url": "https://www.youtube.com/@heungsamsfamily"
-  },
-  {
-   "channelId": "UCLxBKqXfcdc9lDUJFs46fsg",
-   "handle": "@리더의한마디",
-   "name": "리더의 한마디",
-   "subscribers": 2030,
-   "avatar": "avatar11.jpg",
-   "url": "https://www.youtube.com/@리더의한마디"
-  },
-  {
-   "channelId": "UCgIKBy0VfF8xM3CXpeAXzwQ",
-   "handle": "@jisikbada",
-   "name": "지식바다",
-   "subscribers": 1200,
-   "avatar": "avatar12.jpg",
-   "url": "https://www.youtube.com/@jisikbada"
   },
   {
    "channelId": "UCcozvCMJbO8VZYdRbOGpzGA",
    "handle": "@트렌드사냥꾼머니꾼",
    "name": "트렌드사냥꾼 머니꾼",
-   "subscribers": 778,
-   "avatar": "avatar13.jpg",
+   "subscribers": 794,
+   "avatar": "avatar10.jpg",
    "url": "https://www.youtube.com/@트렌드사냥꾼머니꾼"
+  },
+  {
+   "channelId": "UCn94Ce1AI26_iiedfrILxbw",
+   "handle": "@OnedayOnelayer",
+   "name": "One day, One layer",
+   "subscribers": 15,
+   "avatar": "avatar11.jpg",
+   "url": "https://www.youtube.com/@OnedayOnelayer"
+  },
+  {
+   "channelId": "UCE08qLMPiv1KF__SYqKIjlA",
+   "handle": "@economicinsight88",
+   "name": "경제 인사이트",
+   "subscribers": 281,
+   "avatar": "avatar12.jpg",
+   "url": "https://www.youtube.com/@economicinsight88"
   },
   {
    "channelId": "UCEoUzbeN79zcENk4w6oXHmA",
    "handle": "@흐름한편",
    "name": "흐름한편",
    "subscribers": 4850,
-   "avatar": "avatar14.jpg",
+   "avatar": "avatar13.jpg",
    "url": "https://www.youtube.com/@흐름한편"
-  },
-  {
-   "channelId": "UCrqErVCLHYfQ6k_jWQ5hFYA",
-   "handle": "@파고테크",
-   "name": "파고테크",
-   "subscribers": 10000,
-   "avatar": "avatar15.jpg",
-   "url": "https://www.youtube.com/@파고테크"
-  },
-  {
-   "channelId": "UCRihsjuXgxE5TLhu_HfKuGQ",
-   "handle": "@1분정리-o6j",
-   "name": "1분정리",
-   "subscribers": 66300,
-   "avatar": "avatar16.jpg",
-   "url": "https://www.youtube.com/@1분정리-o6j"
-  },
-  {
-   "channelId": "UCNNaSWZ3nBTxVb-go2DvLSw",
-   "handle": "@경제스타",
-   "name": "경제스타",
-   "subscribers": 95600,
-   "avatar": "avatar17.jpg",
-   "url": "https://www.youtube.com/@경제스타"
   },
   {
    "channelId": "UCF4Wxdo3inmxP-Y59wXDsFw",
    "handle": "@MBCNEWS11",
    "name": "MBCNEWS",
    "subscribers": 6220000,
-   "avatar": "avatar18.jpg",
+   "avatar": "avatar14.jpg",
    "url": "https://www.youtube.com/@MBCNEWS11"
   },
   {
-   "channelId": "UCN5oT4zGJX-_H6pE5isAEeg",
-   "handle": "@군림보",
-   "name": "군림보",
-   "subscribers": 1530000,
-   "avatar": "avatar19.jpg",
-   "url": "https://www.youtube.com/@군림보"
+   "channelId": "UCb2wZpcjci_WoSwFkTL9fxw",
+   "handle": "@knowledge_topia",
+   "name": "지식한끗",
+   "subscribers": 121000,
+   "avatar": "avatar15.jpg",
+   "url": "https://www.youtube.com/@knowledge_topia"
   },
   {
    "channelId": "UCbMjg2EvXs_RUGW-KrdM3pw",
    "handle": "@SBSBiz2021",
    "name": "SBS Biz 뉴스",
    "subscribers": 469000,
-   "avatar": "avatar20.jpg",
+   "avatar": "avatar16.jpg",
    "url": "https://www.youtube.com/@SBSBiz2021"
   },
   {
-   "channelId": "UC8zHwZpqECdyor_gSassOug",
-   "handle": "@하트로그1",
-   "name": "하트로그",
-   "subscribers": 1930,
-   "avatar": "avatar21.jpg",
-   "url": "https://www.youtube.com/@하트로그1"
+   "channelId": "UCSnghwknYf04dRFBtOtY8xA",
+   "handle": "@mbc-straight",
+   "name": "탐사기획 스트레이트",
+   "subscribers": 584000,
+   "avatar": "avatar17.jpg",
+   "url": "https://www.youtube.com/@mbc-straight"
   },
   {
-   "channelId": "UCbCO2_FWraGGu6P1hIScTPw",
-   "handle": "@Fishingluke01",
-   "name": "Fishingluke",
-   "subscribers": 4540,
-   "avatar": "avatar22.jpg",
-   "url": "https://www.youtube.com/@Fishingluke01"
-  },
-  {
-   "channelId": "UC73FIP0-S01ut2nnhK2JJsQ",
-   "handle": "@HanThaiCut",
-   "name": "한태한컷",
-   "subscribers": 190,
-   "avatar": "avatar23.jpg",
-   "url": "https://www.youtube.com/@HanThaiCut"
+   "channelId": "UC6kZpTl39-_SqfBrF1-N2oQ",
+   "handle": "@연합뉴스경제TV",
+   "name": "연합뉴스경제TV",
+   "subscribers": 1110000,
+   "avatar": "avatar18.jpg",
+   "url": "https://www.youtube.com/@연합뉴스경제TV"
   },
   {
    "channelId": "UCyYyYde5DANOApr42PmwHDQ",
    "handle": "@곰스타낚시TV",
    "name": "곰스타낚시TV",
    "subscribers": 4120,
-   "avatar": "avatar24.jpg",
+   "avatar": "avatar19.jpg",
    "url": "https://www.youtube.com/@곰스타낚시TV"
+  },
+  {
+   "channelId": "UC73FIP0-S01ut2nnhK2JJsQ",
+   "handle": "@HanThaiCut",
+   "name": "한태한컷",
+   "subscribers": 191,
+   "avatar": "avatar20.jpg",
+   "url": "https://www.youtube.com/@HanThaiCut"
   },
   {
    "channelId": "UCZkZblOa9OxfKyULPZY0Iug",
    "handle": "@jumalbaram",
    "name": "주말바람",
    "subscribers": 1430,
-   "avatar": "avatar25.jpg",
+   "avatar": "avatar21.jpg",
    "url": "https://www.youtube.com/@jumalbaram"
   },
   {
-   "channelId": "UCerEjlUujpD0APF1MsLjhAA",
-   "handle": "@king_paca",
-   "name": "킹파카",
-   "subscribers": 2870,
-   "avatar": "avatar26.jpg",
-   "url": "https://www.youtube.com/@king_paca"
-  },
-  {
-   "channelId": "UCBB9E2TpoxhpSTv1BMjxKjw",
-   "handle": "@dopamingtv",
-   "name": "도파밍",
-   "subscribers": 186,
-   "avatar": "avatar27.jpg",
-   "url": "https://www.youtube.com/@dopamingtv"
+   "channelId": "UCKqhL-sQ6kt5rrz0GBVkvQQ",
+   "handle": "@ssukba",
+   "name": "쓱바",
+   "subscribers": 83,
+   "avatar": "avatar22.jpg",
+   "url": "https://www.youtube.com/@ssukba"
   },
   {
    "channelId": "UCf8mtHBgqezlIK7eb09uDDw",
    "handle": "@WildKIKI_ch",
    "name": "와일드키키 Wild KIKI",
    "subscribers": 35700,
-   "avatar": "avatar28.jpg",
+   "avatar": "avatar23.jpg",
    "url": "https://www.youtube.com/@WildKIKI_ch"
   },
   {
-   "channelId": "UCnoq3hPizNIxtjkJZnnMQ-w",
-   "handle": "@쇼핑의법칙",
-   "name": "쇼핑의법칙",
-   "subscribers": 38800,
-   "avatar": "avatar29.jpg",
-   "url": "https://www.youtube.com/@쇼핑의법칙"
+   "channelId": "UCxEyw-t9jE-WMm_rMudXt0A",
+   "handle": "@아웃냥이",
+   "name": "아웃냥이",
+   "subscribers": 2630,
+   "avatar": "avatar24.jpg",
+   "url": "https://www.youtube.com/@아웃냥이"
   },
   {
-   "channelId": "UCFCtZJTuJhE18k8IXwmXTYQ",
-   "handle": "@EBSDocumentary",
-   "name": "EBSDocumentary (EBS 다큐)",
-   "subscribers": 5490000,
-   "avatar": "avatar30.jpg",
-   "url": "https://www.youtube.com/@EBSDocumentary"
+   "channelId": "UCbJnhMQbhHMSIfyM0Na9J_g",
+   "handle": "@skippingholic",
+   "name": "Skipping Holic [스키핑중독자TV]",
+   "subscribers": 3210,
+   "avatar": "avatar25.jpg",
+   "url": "https://www.youtube.com/@skippingholic"
   },
   {
-   "channelId": "UCc3l8yRrqOdwXJut-WCK3yg",
-   "handle": "@미디어온-01",
-   "name": "미디어온",
-   "subscribers": 13300,
-   "avatar": "avatar31.jpg",
-   "url": "https://www.youtube.com/@미디어온-01"
+   "channelId": "UCgDG3IRP1LfvVKTQiV5XloQ",
+   "handle": "@낚시아빠",
+   "name": "낚시아빠",
+   "subscribers": 4030,
+   "avatar": "avatar26.jpg",
+   "url": "https://www.youtube.com/@낚시아빠"
   },
   {
-   "channelId": "UCKLjLrap0tNido1CJ7-6nZg",
-   "handle": "@youngju_fit",
-   "name": "영주핏 (Youngju Fit)",
-   "subscribers": 1390,
-   "avatar": "avatar32.jpg",
-   "url": "https://www.youtube.com/@youngju_fit"
+   "channelId": "UCMvNe7T-YVZbt2pO2NJPJxA",
+   "handle": "@숏생숏샤",
+   "name": "숏생숏사",
+   "subscribers": 22300,
+   "avatar": "avatar27.jpg",
+   "url": "https://www.youtube.com/@숏생숏샤"
+  },
+  {
+   "channelId": "UCEF_uJQXyRuaU3WE6K4VJeg",
+   "handle": "@HBD",
+   "name": "핵빵디TV",
+   "subscribers": 34400,
+   "avatar": "avatar28.jpg",
+   "url": "https://www.youtube.com/@HBD"
   },
   {
    "channelId": "UCEsKBh2pG-RSNPbCzVnmh8g",
    "handle": "@musclebank",
    "name": "근육은행",
-   "subscribers": 462,
-   "avatar": "avatar33.jpg",
+   "subscribers": 465,
+   "avatar": "avatar29.jpg",
    "url": "https://www.youtube.com/@musclebank"
   },
   {
@@ -270,31 +238,39 @@
    "handle": "@kingyongko",
    "name": "킹용코",
    "subscribers": 383,
-   "avatar": "avatar34.jpg",
+   "avatar": "avatar30.jpg",
    "url": "https://www.youtube.com/@kingyongko"
+  },
+  {
+   "channelId": "UCR0UvmhbQp-YGC6oBadcb3w",
+   "handle": "@판깔자",
+   "name": "판깔자",
+   "subscribers": 52,
+   "avatar": "avatar31.jpg",
+   "url": "https://www.youtube.com/@판깔자"
   },
   {
    "channelId": "UC4jIgwiuqxhPZhpS427Banw",
    "handle": "@BodyMSGcam",
    "name": "바디마사지캠",
-   "subscribers": 26500,
-   "avatar": "avatar35.jpg",
+   "subscribers": 26600,
+   "avatar": "avatar32.jpg",
    "url": "https://www.youtube.com/@BodyMSGcam"
   },
   {
-   "channelId": "UCI7vthhMaAJUOH5WnW0oWJQ",
-   "handle": "@헬쭌",
-   "name": "헬쭌",
-   "subscribers": 108000,
-   "avatar": "avatar36.jpg",
-   "url": "https://www.youtube.com/@헬쭌"
+   "channelId": "UCyaGcyNAkCIQjhjR6gaFM0g",
+   "handle": "@Eps95News-u1m",
+   "name": "Eps 95 News",
+   "subscribers": 1250,
+   "avatar": "avatar33.jpg",
+   "url": "https://www.youtube.com/@Eps95News-u1m"
   },
   {
    "channelId": "UCi-IEMaGIGfxT6DAjUUd77Q",
    "handle": "@조영재-jaeger",
    "name": "조영재_Geniusjo",
    "subscribers": 25000,
-   "avatar": "avatar37.jpg",
+   "avatar": "avatar34.jpg",
    "url": "https://www.youtube.com/@조영재-jaeger"
   },
   {
@@ -302,7 +278,7 @@
    "handle": "@real_diet__",
    "name": "윤보통",
    "subscribers": 88600,
-   "avatar": "avatar38.jpg",
+   "avatar": "avatar35.jpg",
    "url": "https://www.youtube.com/@real_diet__"
   },
   {
@@ -310,15 +286,327 @@
    "handle": "@MuscleLog",
    "name": "머슬로그",
    "subscribers": 88400,
-   "avatar": "avatar39.jpg",
+   "avatar": "avatar36.jpg",
    "url": "https://www.youtube.com/@MuscleLog"
+  },
+  {
+   "channelId": "UCb7Qb-3phPWrEZhKeI8BMnQ",
+   "handle": "@토끼_도끼",
+   "name": "토끼도끼 toki_doki",
+   "subscribers": 41400,
+   "avatar": "avatar37.jpg",
+   "url": "https://www.youtube.com/@토끼_도끼"
+  },
+  {
+   "channelId": "UCN_qDgajD7GoAheuc9Lw2zA",
+   "handle": "@골값떠네",
+   "name": "골값떠네",
+   "subscribers": 1240,
+   "avatar": "avatar38.jpg",
+   "url": "https://www.youtube.com/@골값떠네"
+  },
+  {
+   "channelId": "UC6-HQnH7udDl4auHS5FzIcA",
+   "handle": "@리뷰준",
+   "name": "리뷰준",
+   "subscribers": 23400,
+   "avatar": "avatar39.jpg",
+   "url": "https://www.youtube.com/@리뷰준"
+  },
+  {
+   "channelId": "UCHF8lPYCii6Wdhe3scftx0Q",
+   "handle": "@공감입니다",
+   "name": "공감입니다",
+   "subscribers": 112000,
+   "avatar": "avatar40.jpg",
+   "url": "https://www.youtube.com/@공감입니다"
+  },
+  {
+   "channelId": "UC2qVOOz13xLXHaw9yW-aMXQ",
+   "handle": "@kldh10",
+   "name": "동현kldh",
+   "subscribers": 358000,
+   "avatar": "avatar41.jpg",
+   "url": "https://www.youtube.com/@kldh10"
+  },
+  {
+   "channelId": "UCGfkQjFs4IkM5t7UZjjN_wg",
+   "handle": "@다웃자-d2l",
+   "name": "다웃자",
+   "subscribers": 1960,
+   "avatar": "avatar42.jpg",
+   "url": "https://www.youtube.com/@다웃자-d2l"
+  },
+  {
+   "channelId": "UCFgjiepp_d5LFe8O0SlJhLQ",
+   "handle": "@니곡왜곡",
+   "name": "니곡왜곡",
+   "subscribers": 8430,
+   "avatar": "avatar43.jpg",
+   "url": "https://www.youtube.com/@니곡왜곡"
+  },
+  {
+   "channelId": "UCwzmgju6QlsEIUwKc_8H0sw",
+   "handle": "@랭커roo",
+   "name": "랭커루",
+   "subscribers": 19500,
+   "avatar": "avatar44.jpg",
+   "url": "https://www.youtube.com/@랭커roo"
+  },
+  {
+   "channelId": "UCatZYswhYvdEmsfhsd6NgKA",
+   "handle": "@우끼긱끽",
+   "name": "우끼긱끽",
+   "subscribers": 6140,
+   "avatar": "avatar45.jpg",
+   "url": "https://www.youtube.com/@우끼긱끽"
+  },
+  {
+   "channelId": "UCWmyCnZ9VlbB7mPHaFuf3Hg",
+   "handle": "@단골예능",
+   "name": "단골예능",
+   "subscribers": 11200,
+   "avatar": "avatar46.jpg",
+   "url": "https://www.youtube.com/@단골예능"
+  },
+  {
+   "channelId": "UCQZqJIuZOdQKZ4ar9ZUh8Wg",
+   "handle": "@아이돌알려줄개",
+   "name": "아이돌알려줄개",
+   "subscribers": 256,
+   "avatar": "avatar47.jpg",
+   "url": "https://www.youtube.com/@아이돌알려줄개"
+  },
+  {
+   "channelId": "UCdbI_DPjOTemLssiPe30cZQ",
+   "handle": "@DanielHall-u5i",
+   "name": "花村さくらです",
+   "subscribers": 10100,
+   "avatar": "avatar48.jpg",
+   "url": "https://www.youtube.com/@DanielHall-u5i"
+  },
+  {
+   "channelId": "UCae_Ry992kLAfq5Xk7DNJGQ",
+   "handle": "@예능족보2",
+   "name": "예능족보",
+   "subscribers": 1110,
+   "avatar": "avatar49.jpg",
+   "url": "https://www.youtube.com/@예능족보2"
+  },
+  {
+   "channelId": "UC_4k3MIHE4uPr_H1ph7a50g",
+   "handle": "@스케치이쓔",
+   "name": "스케치이쓔",
+   "subscribers": 257,
+   "avatar": "avatar50.jpg",
+   "url": "https://www.youtube.com/@스케치이쓔"
+  },
+  {
+   "channelId": "UCtTtmeAJ_FDyowWIvjwTbiA",
+   "handle": "@용필타임스",
+   "name": "용필타임스",
+   "subscribers": 96600,
+   "avatar": "avatar51.jpg",
+   "url": "https://www.youtube.com/@용필타임스"
+  },
+  {
+   "channelId": "UCAOaOfwFpPff-6BHvhOFDjA",
+   "handle": "@짧은스포츠",
+   "name": "짧은스포츠",
+   "subscribers": 2920,
+   "avatar": "avatar52.jpg",
+   "url": "https://www.youtube.com/@짧은스포츠"
+  },
+  {
+   "channelId": "UCPAfHoA3ztbLKfMvLgR_aUA",
+   "handle": "@movemovemovie",
+   "name": "무브무브무비",
+   "subscribers": 11300,
+   "avatar": "avatar53.jpg",
+   "url": "https://www.youtube.com/@movemovemovie"
+  },
+  {
+   "channelId": "UCdrJgKAtOQKcrhdClLcsAHQ",
+   "handle": "@anmul_ani",
+   "name": "안물궁금",
+   "subscribers": 26200,
+   "avatar": "avatar54.jpg",
+   "url": "https://www.youtube.com/@anmul_ani"
+  },
+  {
+   "channelId": "UCL3_hYdUiGzkWXyF8eW7LrQ",
+   "handle": "@쇼츠예능소구독좋아요",
+   "name": "쇼츠예능소",
+   "subscribers": 6690,
+   "avatar": "avatar55.jpg",
+   "url": "https://www.youtube.com/@쇼츠예능소구독좋아요"
+  },
+  {
+   "channelId": "UC0z6ufWU2R9s2va3fmXxkHg",
+   "handle": "@zzz8455",
+   "name": "빛나는곰튜브",
+   "subscribers": 20600,
+   "avatar": "avatar56.jpg",
+   "url": "https://www.youtube.com/@zzz8455"
+  },
+  {
+   "channelId": "UCYnOohopzf-aixeHwGCnL3A",
+   "handle": "@ManScene",
+   "name": "만장면",
+   "subscribers": 8090,
+   "avatar": "avatar57.jpg",
+   "url": "https://www.youtube.com/@ManScene"
+  },
+  {
+   "channelId": "UCylVyS5BsNuCrCj1djzTK3Q",
+   "handle": "@숏니버셜",
+   "name": "숏니버셜",
+   "subscribers": 25,
+   "avatar": "avatar58.jpg",
+   "url": "https://www.youtube.com/@숏니버셜"
+  },
+  {
+   "channelId": "UCLW16hSK2Pxe2l-npmrO74w",
+   "handle": "@또감상",
+   "name": "또감상",
+   "subscribers": 2,
+   "avatar": "avatar59.jpg",
+   "url": "https://www.youtube.com/@또감상"
+  },
+  {
+   "channelId": "UCIAXxcQGK14d6lcFkkuer4Q",
+   "handle": "@숏무비-ny",
+   "name": "숏무비",
+   "subscribers": 3090,
+   "avatar": "avatar60.jpg",
+   "url": "https://www.youtube.com/@숏무비-ny"
+  },
+  {
+   "channelId": "UCeHdxa3qh8p77LiMdTeLR9Q",
+   "handle": "@무비미슐랭-w6e",
+   "name": "무비미슐랭",
+   "subscribers": 33900,
+   "avatar": "avatar61.jpg",
+   "url": "https://www.youtube.com/@무비미슐랭-w6e"
+  },
+  {
+   "channelId": "UCCkR6qDC4kX9hFV-RZhxjCw",
+   "handle": "@개씨네",
+   "name": "개씨네",
+   "subscribers": 19600,
+   "avatar": "avatar62.jpg",
+   "url": "https://www.youtube.com/@개씨네"
+  },
+  {
+   "channelId": "UCO7oje5bAsI3kKrcY-mrqPA",
+   "handle": "@홍드라마무비",
+   "name": "홍드라마무비",
+   "subscribers": 19300,
+   "avatar": "avatar63.jpg",
+   "url": "https://www.youtube.com/@홍드라마무비"
+  },
+  {
+   "channelId": "UC8otWvhFY_9eKCgH0xaZuPA",
+   "handle": "@mango-avenue",
+   "name": "망고에비뉴 - 쉬운영어",
+   "subscribers": 73800,
+   "avatar": "avatar64.jpg",
+   "url": "https://www.youtube.com/@mango-avenue"
+  },
+  {
+   "channelId": "UCuVBlXTjRgAzyBN6XtlZhHg",
+   "handle": "@tv이승훈변호사",
+   "name": "이승훈 변호사 TV",
+   "subscribers": 17900,
+   "avatar": "avatar65.jpg",
+   "url": "https://www.youtube.com/@tv이승훈변호사"
+  },
+  {
+   "channelId": "UCERjKMSbI8oH4nyITEEh4LA",
+   "handle": "@thebizinsight",
+   "name": "비즈인사이트",
+   "subscribers": 1070,
+   "avatar": "avatar66.jpg",
+   "url": "https://www.youtube.com/@thebizinsight"
+  },
+  {
+   "channelId": "UCG62H6HlJA3wWQLQicyjA9A",
+   "handle": "@adunjoinus",
+   "name": "종합쇼츠채널",
+   "subscribers": 217,
+   "avatar": "avatar67.jpg",
+   "url": "https://www.youtube.com/@adunjoinus"
+  },
+  {
+   "channelId": "UCSzsaGQrC0yGVPrj6ZlCCUg",
+   "handle": "@팝콘국회",
+   "name": "팝콘국회",
+   "subscribers": 2910,
+   "avatar": "avatar68.jpg",
+   "url": "https://www.youtube.com/@팝콘국회"
+  },
+  {
+   "channelId": "UClAfLVQYZSLrMAQQ_SXPVZw",
+   "handle": "@OhmynewsTV",
+   "name": "오마이TV",
+   "subscribers": 2450000,
+   "avatar": "avatar69.jpg",
+   "url": "https://www.youtube.com/@OhmynewsTV"
+  },
+  {
+   "channelId": "UCGcmtA7H1ILtrsFH_5E62cQ",
+   "handle": "@ytnssok",
+   "name": "YTN쏙 YTNSSOK",
+   "subscribers": 43900,
+   "avatar": "avatar70.jpg",
+   "url": "https://www.youtube.com/@ytnssok"
+  },
+  {
+   "channelId": "UCYUGo6ZfQZCTMrK9rMDijNQ",
+   "handle": "@newstomatoTV",
+   "name": "뉴스토마토",
+   "subscribers": 1120000,
+   "avatar": "avatar71.jpg",
+   "url": "https://www.youtube.com/@newstomatoTV"
+  },
+  {
+   "channelId": "UCWlV3Lz_55UaX4JsMj-z__Q",
+   "handle": "@tvchosunnews",
+   "name": "뉴스TVCHOSUN",
+   "subscribers": 3170000,
+   "avatar": "avatar72.jpg",
+   "url": "https://www.youtube.com/@tvchosunnews"
+  },
+  {
+   "channelId": "UCkinYTS9IHqOEwR1Sze2JTw",
+   "handle": "@sbsnews8",
+   "name": "SBS 뉴스",
+   "subscribers": 5320000,
+   "avatar": "avatar73.jpg",
+   "url": "https://www.youtube.com/@sbsnews8"
+  },
+  {
+   "channelId": "UCsU-I-vHLiaMfV_ceaYz5rQ",
+   "handle": "@jtbc_news",
+   "name": "JTBC News",
+   "subscribers": 4930000,
+   "avatar": "avatar74.jpg",
+   "url": "https://www.youtube.com/@jtbc_news"
+  },
+  {
+   "channelId": "UCfq4V1DAuaojnr2ryvWNysw",
+   "handle": "@channelA-news",
+   "name": "채널A News",
+   "subscribers": 3570000,
+   "avatar": "avatar75.jpg",
+   "url": "https://www.youtube.com/@channelA-news"
   },
   {
    "channelId": "UCfpaSruWW3S4dibonKXENjA",
    "handle": "@tzuyang6145",
    "name": "tzuyang쯔양",
    "subscribers": 13600000,
-   "avatar": "avatar40.jpg",
+   "avatar": "avatar76.jpg",
    "url": "https://www.youtube.com/@tzuyang6145"
   },
   {
@@ -326,7 +614,7 @@
    "handle": "@EatwithBoki",
    "name": "문복희 Eat with Boki",
    "subscribers": 11200000,
-   "avatar": "avatar41.jpg",
+   "avatar": "avatar77.jpg",
    "url": "https://www.youtube.com/@EatwithBoki"
   },
   {
@@ -334,7 +622,7 @@
    "handle": "@euddeume",
    "name": "힙으뜸",
    "subscribers": 1820000,
-   "avatar": "avatar42.jpg",
+   "avatar": "avatar78.jpg",
    "url": "https://www.youtube.com/@euddeume"
   },
   {
@@ -342,7 +630,7 @@
    "handle": "@Sangyoon",
    "name": "[상윤쓰]Sangyoon",
    "subscribers": 2020000,
-   "avatar": "avatar43.jpg",
+   "avatar": "avatar79.jpg",
    "url": "https://www.youtube.com/@Sangyoon"
   },
   {
@@ -350,7 +638,7 @@
    "handle": "@paik_jongwon",
    "name": "백종원 PAIK JONG WON",
    "subscribers": 5790000,
-   "avatar": "avatar44.jpg",
+   "avatar": "avatar80.jpg",
    "url": "https://www.youtube.com/@paik_jongwon"
   },
   {
@@ -358,7 +646,7 @@
    "handle": "@swab85",
    "name": "승우아빠",
    "subscribers": 1340000,
-   "avatar": "avatar45.jpg",
+   "avatar": "avatar81.jpg",
    "url": "https://www.youtube.com/@swab85"
   },
   {
@@ -366,7 +654,7 @@
    "handle": "@심방골주부",
    "name": "심방골주부 Korean Food Recipes",
    "subscribers": 774000,
-   "avatar": "avatar46.jpg",
+   "avatar": "avatar82.jpg",
    "url": "https://www.youtube.com/@심방골주부"
   },
   {
@@ -374,7 +662,7 @@
    "handle": "@dasolcoo",
    "name": "다솔쿠 DASOL COO",
    "subscribers": 212000,
-   "avatar": "avatar47.jpg",
+   "avatar": "avatar83.jpg",
    "url": "https://www.youtube.com/@dasolcoo"
   },
   {
@@ -382,7 +670,7 @@
    "handle": "@Unrealscience",
    "name": "안될과학 Unrealscience",
    "subscribers": 1420000,
-   "avatar": "avatar48.jpg",
+   "avatar": "avatar84.jpg",
    "url": "https://www.youtube.com/@Unrealscience"
   },
   {
@@ -390,7 +678,7 @@
    "handle": "@snceckie",
    "name": "과학쿠키 [Science Cookie]",
    "subscribers": 447000,
-   "avatar": "avatar49.jpg",
+   "avatar": "avatar85.jpg",
    "url": "https://www.youtube.com/@snceckie"
   },
   {
@@ -398,7 +686,7 @@
    "handle": "@F-Killa",
    "name": "F킬라",
    "subscribers": 108000,
-   "avatar": "avatar50.jpg",
+   "avatar": "avatar86.jpg",
    "url": "https://www.youtube.com/@F-Killa"
   },
   {
@@ -406,7 +694,7 @@
    "handle": "@syukaworld",
    "name": "슈카월드",
    "subscribers": 3750000,
-   "avatar": "avatar51.jpg",
+   "avatar": "avatar87.jpg",
    "url": "https://www.youtube.com/@syukaworld"
   },
   {
@@ -414,7 +702,7 @@
    "handle": "@3protv",
    "name": "삼프로TV 3PROTV",
    "subscribers": 3040000,
-   "avatar": "avatar52.jpg",
+   "avatar": "avatar88.jpg",
    "url": "https://www.youtube.com/@3protv"
   },
   {
@@ -422,7 +710,7 @@
    "handle": "@ITSUB",
    "name": "ITSub잇섭",
    "subscribers": 2840000,
-   "avatar": "avatar53.jpg",
+   "avatar": "avatar89.jpg",
    "url": "https://www.youtube.com/@ITSUB"
   },
   {
@@ -430,7 +718,7 @@
    "handle": "@BullsLab",
    "name": "뻘짓연구소",
    "subscribers": 510000,
-   "avatar": "avatar54.jpg",
+   "avatar": "avatar90.jpg",
    "url": "https://www.youtube.com/@BullsLab"
   },
   {
@@ -438,7 +726,7 @@
    "handle": "@Underkg",
    "name": "UNDERkg",
    "subscribers": 822000,
-   "avatar": "avatar55.jpg",
+   "avatar": "avatar91.jpg",
    "url": "https://www.youtube.com/@Underkg"
   },
   {
@@ -446,7 +734,7 @@
    "handle": "@낚시꾼의아내_fun",
    "name": "1억낚시광",
    "subscribers": 177,
-   "avatar": "avatar56.jpg",
+   "avatar": "avatar92.jpg",
    "url": "https://www.youtube.com/@낚시꾼의아내_fun"
   },
   {
@@ -454,7 +742,7 @@
    "handle": "@HIT_TV",
    "name": "힛뜨TV",
    "subscribers": 256000,
-   "avatar": "avatar57.jpg",
+   "avatar": "avatar93.jpg",
    "url": "https://www.youtube.com/@HIT_TV"
   },
   {
@@ -462,7 +750,7 @@
    "handle": "@ukizofishing",
    "name": "민병진의 바다낚시",
    "subscribers": 7780,
-   "avatar": "avatar58.jpg",
+   "avatar": "avatar94.jpg",
    "url": "https://www.youtube.com/@ukizofishing"
   },
   {
@@ -470,7 +758,7 @@
    "handle": "@momentfit",
    "name": "모멘트핏 록코치",
    "subscribers": 1200000,
-   "avatar": "avatar59.jpg",
+   "avatar": "avatar95.jpg",
    "url": "https://www.youtube.com/@momentfit"
   },
   {
@@ -478,7 +766,7 @@
    "handle": "@fitnesshomeworkout",
    "name": "권일황TV - Fitness",
    "subscribers": 122000,
-   "avatar": "avatar60.jpg",
+   "avatar": "avatar96.jpg",
    "url": "https://www.youtube.com/@fitnesshomeworkout"
   },
   {
@@ -486,7 +774,7 @@
    "handle": "@sbsbiz_bigquestions",
    "name": "빅퀘스천 Big Questions",
    "subscribers": 793000,
-   "avatar": "avatar61.jpg",
+   "avatar": "avatar97.jpg",
    "url": "https://www.youtube.com/@sbsbiz_bigquestions"
   },
   {
@@ -494,7 +782,7 @@
    "handle": "@fitvely",
    "name": "핏블리 FITVELY",
    "subscribers": 1420000,
-   "avatar": "avatar62.jpg",
+   "avatar": "avatar98.jpg",
    "url": "https://www.youtube.com/@fitvely"
   },
   {
@@ -502,7 +790,7 @@
    "handle": "@ChimChakMan_Official",
    "name": "침착맨",
    "subscribers": 3370000,
-   "avatar": "avatar63.jpg",
+   "avatar": "avatar99.jpg",
    "url": "https://www.youtube.com/@ChimChakMan_Official"
   },
   {
@@ -510,7 +798,7 @@
    "handle": "@workman",
    "name": "워크맨-Workman",
    "subscribers": 4320000,
-   "avatar": "avatar64.jpg",
+   "avatar": "avatar100.jpg",
    "url": "https://www.youtube.com/@workman"
   },
   {
@@ -518,7 +806,7 @@
    "handle": "@kimpro828",
    "name": "김프로KIMPRO",
    "subscribers": 135000000,
-   "avatar": "avatar65.jpg",
+   "avatar": "avatar101.jpg",
    "url": "https://www.youtube.com/@kimpro828"
   },
   {
@@ -526,8 +814,184 @@
    "handle": "@지식인사이드",
    "name": "지식인사이드",
    "subscribers": 4260000,
-   "avatar": "avatar66.jpg",
+   "avatar": "avatar102.jpg",
    "url": "https://www.youtube.com/@지식인사이드"
+  },
+  {
+   "channelId": "UCdTDdygpZKdDew2s1s419iw",
+   "handle": "@shootforlovekorea",
+   "name": "슛포러브",
+   "subscribers": 1850000,
+   "avatar": "avatar103.jpg",
+   "url": "https://www.youtube.com/@shootforlovekorea"
+  },
+  {
+   "channelId": "UCpjOmwiy88a9EV3Rv8ukJgw",
+   "handle": "@thekfa",
+   "name": "KFATV 대한민국 축구 국가대표팀",
+   "subscribers": 595000,
+   "avatar": "avatar104.jpg",
+   "url": "https://www.youtube.com/@thekfa"
+  },
+  {
+   "channelId": "UCYVxbD_KLbC39PPW9iTBcmQ",
+   "handle": "@kleaguehighlights",
+   "name": "K리그 하이라이트",
+   "subscribers": 34600,
+   "avatar": "avatar105.jpg",
+   "url": "https://www.youtube.com/@kleaguehighlights"
+  },
+  {
+   "channelId": "UCNf7wBR7U_C8xAnbYNgu1sw",
+   "handle": "@spotvnews_spotime",
+   "name": "스포티비뉴스#스포타임",
+   "subscribers": 43800,
+   "avatar": "avatar106.jpg",
+   "url": "https://www.youtube.com/@spotvnews_spotime"
+  },
+  {
+   "channelId": "UCaKod3X1Tn4c7Ci0iUKcvzQ",
+   "handle": "@SBSRunningMan",
+   "name": "런닝맨 - 스브스 공식 채널",
+   "subscribers": 3360000,
+   "avatar": "avatar107.jpg",
+   "url": "https://www.youtube.com/@SBSRunningMan"
+  },
+  {
+   "channelId": "UCx6jsZ02B4K3SECUrkgPyzg",
+   "handle": "@Hangoutwith_Yoo",
+   "name": "놀면 뭐하니?",
+   "subscribers": 1600000,
+   "avatar": "avatar108.jpg",
+   "url": "https://www.youtube.com/@Hangoutwith_Yoo"
+  },
+  {
+   "channelId": "UCOHM2N1YQdb-cHWxJxwBMLQ",
+   "handle": "@Knowingbros",
+   "name": "아는형님 Knowingbros",
+   "subscribers": 2550000,
+   "avatar": "avatar109.jpg",
+   "url": "https://www.youtube.com/@Knowingbros"
+  },
+  {
+   "channelId": "UCYt4Sto4vj6JMMDnEaUB6Iw",
+   "handle": "@mbc_i_live_alone",
+   "name": "나혼자산다 STUDIO",
+   "subscribers": 655000,
+   "avatar": "avatar110.jpg",
+   "url": "https://www.youtube.com/@mbc_i_live_alone"
+  },
+  {
+   "channelId": "UC8jn6wsEWH9Edynop6DYX8g",
+   "handle": "@KBS_2D1N",
+   "name": "1박 2일",
+   "subscribers": 304000,
+   "avatar": "avatar111.jpg",
+   "url": "https://www.youtube.com/@KBS_2D1N"
+  },
+  {
+   "channelId": "UCExLc_PM3kDogai56jyZEtg",
+   "handle": "@radiostar_official",
+   "name": "라디오스타",
+   "subscribers": 269000,
+   "avatar": "avatar112.jpg",
+   "url": "https://www.youtube.com/@radiostar_official"
+  },
+  {
+   "channelId": "UC79hJz6y1EEiIkwfHOuWC4w",
+   "handle": "@김시선",
+   "name": "김시선",
+   "subscribers": 2150000,
+   "avatar": "avatar113.jpg",
+   "url": "https://www.youtube.com/@김시선"
+  },
+  {
+   "channelId": "UCiEEF51uRAeZeCo8CJFhGWw",
+   "handle": "@NetflixKorea",
+   "name": "Netflix Korea 넷플릭스 코리아",
+   "subscribers": 3210000,
+   "avatar": "avatar114.jpg",
+   "url": "https://www.youtube.com/@NetflixKorea"
+  },
+  {
+   "channelId": "UCO2UU2w5UR2TpF_nO3Nakdg",
+   "handle": "@MovieTiger777",
+   "name": "무비 타이거",
+   "subscribers": 22400,
+   "avatar": "avatar115.jpg",
+   "url": "https://www.youtube.com/@MovieTiger777"
+  },
+  {
+   "channelId": "UCL-WOj1FxKR8Hlzg5tvnWKg",
+   "handle": "@NATV_korea",
+   "name": "NATV 국회방송",
+   "subscribers": 345000,
+   "avatar": "avatar116.jpg",
+   "url": "https://www.youtube.com/@NATV_korea"
+  },
+  {
+   "channelId": "UCTHCOPwqNfZ0uiKOvFyhGwg",
+   "handle": "@yonhapnewstv23",
+   "name": "연합뉴스TV",
+   "subscribers": 2330000,
+   "avatar": "avatar117.jpg",
+   "url": "https://www.youtube.com/@yonhapnewstv23"
+  },
+  {
+   "channelId": "UChlgI3UHCOnwUGzWzbJ3H5w",
+   "handle": "@ytnnews24",
+   "name": " YTN",
+   "subscribers": 5440000,
+   "avatar": "avatar118.jpg",
+   "url": "https://www.youtube.com/@ytnnews24"
+  },
+  {
+   "channelId": "UCIIpmDPVk7nzNHEUSHmvkUg",
+   "handle": "@channelA-newstop10",
+   "name": "채널A 뉴스TOP10",
+   "subscribers": 1440000,
+   "avatar": "avatar119.jpg",
+   "url": "https://www.youtube.com/@channelA-newstop10"
+  },
+  {
+   "channelId": "UCGX5sP4ehBkihHwt5bs5wvg",
+   "handle": "@피식대학",
+   "name": "피식대학Psick Univ",
+   "subscribers": 2840000,
+   "avatar": "avatar120.jpg",
+   "url": "https://www.youtube.com/@피식대학"
+  },
+  {
+   "channelId": "UC1B6SalAoiJD7eHfMUA9QrA",
+   "handle": "@shortbox",
+   "name": "숏박스",
+   "subscribers": 4080000,
+   "avatar": "avatar121.jpg",
+   "url": "https://www.youtube.com/@shortbox"
+  },
+  {
+   "channelId": "UCqsPmfRMm0AGTF3mw1VtCnw",
+   "handle": "@bbangsongguk",
+   "name": "빵송국",
+   "subscribers": 571000,
+   "avatar": "avatar122.jpg",
+   "url": "https://www.youtube.com/@bbangsongguk"
+  },
+  {
+   "channelId": "UChLGxPXbXU_xIxTfTTMGn5g",
+   "handle": "@COMEDYBIGLEAGUE",
+   "name": "코미디빅리그",
+   "subscribers": 594000,
+   "avatar": "avatar123.jpg",
+   "url": "https://www.youtube.com/@COMEDYBIGLEAGUE"
+  },
+  {
+   "channelId": "UCzT7nHtzVqwiarTH8sqHaJA",
+   "handle": "@KBS_Gagconcert",
+   "name": " 개그콘서트",
+   "subscribers": 1410000,
+   "avatar": "avatar124.jpg",
+   "url": "https://www.youtube.com/@KBS_Gagconcert"
   }
  ]
 }
