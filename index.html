@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1013">
+<meta name="color-scheme" content="dark">
 <title>쇼츠 큐레이션 — 웹 테스트</title>
 <style>
 :root {
@@ -14,7 +15,7 @@
   --muted: #AAB2BF;
   --accent: #2C63D6;
   --accent-ink: #A9C1F8;
-  --f28: 28px; --f22: 22px; --f20: 20px; --f18: 18px; --f16: 16px; --f14: 14px;
+  --f28: 28px; --f22: 22px; --f20: 20px; --f18: 18px; --f16: 16px; --f15: 15px; --f14: 14px; --f13: 13px; --f12: 12px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -25,6 +26,7 @@ body {
   -webkit-font-smoothing: antialiased;
   display: flex; justify-content: center;
   overflow: hidden;
+  line-height: 1.25;
 }
 button { font: inherit; -webkit-tap-highlight-color: transparent; }
 a { -webkit-tap-highlight-color: transparent; }
@@ -39,17 +41,23 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 
 /* ── 상단 앱바 ── */
-.appbar { flex: none; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; }
+.appbar { flex: none; padding: calc(9px + env(safe-area-inset-top)) 16px 5px; }
 .appbar .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.appbar h1 { margin: 0; font-size: var(--f20); font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.appbar h1 { margin: 0; font-size: var(--f20); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
 .sample-chip {
-  font-size: var(--f14); font-weight: 600; color: #D7DEEE; line-height: 1.2;
-  border: 1px solid #47526A; border-radius: 999px; padding: 4px 11px; white-space: nowrap;
+  font-size: var(--f12); font-weight: 600; color: #D7DEEE; line-height: 1.2;
+  border: 1px solid #47526A; border-radius: 999px; padding: 3px 10px; white-space: nowrap;
 }
-.notice { margin: 6px 0 0; font-size: var(--f14); line-height: 1.35; color: var(--muted); }
+.notice { margin: 4px 0 0; font-size: var(--f13); line-height: 1.25; color: var(--muted); }
+.sortnote {
+  margin: 3px 0 0; display: flex; align-items: center; gap: 6px;
+  font-size: var(--f12); line-height: 1.25; color: #9DB4E8; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sortnote::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
 /* ── 키워드 칩 줄 ── */
-.kwrow { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px 4px 8px 16px; }
+.kwrow { flex: none; display: flex; align-items: center; gap: 4px; padding: 2px 4px 6px 16px; }
 .kwscroll {
   flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto;
   padding: 0 4px 0 0; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -72,7 +80,7 @@ a { -webkit-tap-highlight-color: transparent; }
 .iconbtn svg { width: 24px; height: 24px; display: block; }
 
 /* ── 검색 ── */
-.searchbar { flex: none; padding: 0 16px 10px; }
+.searchbar { flex: none; padding: 0 16px 8px; }
 .field {
   display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 2px 0 12px;
   background: var(--bg-2); border: 1px solid #3A4354; border-radius: 12px;
@@ -80,24 +88,50 @@ a { -webkit-tap-highlight-color: transparent; }
 .field > svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
 .field input {
   flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent;
-  color: var(--text); font: inherit; font-size: var(--f16); padding: 0;
+  color: var(--text); font: inherit; font-size: var(--f16); padding: 0; line-height: 1.2;
 }
-.field input::placeholder { color: #8C95A5; }
+.field input::placeholder { color: #8C95A5; font-size: var(--f14); }
 .field input::-webkit-search-cancel-button { display: none; }
+.suggests {
+  display: flex; align-items: center; gap: 6px; margin-top: 6px;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.suggests::-webkit-scrollbar { display: none; }
+.suggests-label { flex: none; font-size: var(--f12); line-height: 1.2; color: var(--muted); padding-right: 2px; }
+.sug {
+  flex: none; min-height: 44px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid #333C4C; background: transparent; color: #D3D9E4;
+  font-size: var(--f12); font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap;
+}
+.sug:active { background: rgba(255,255,255,.07); }
+.sug[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ── 본문 ── */
 .main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
+/* 채널 검색 결과 (검색 중일 때 피드 위) */
+.channel-hits {
+  flex: none; padding: 6px 12px 6px; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 2px; max-height: 34%; overflow-y: auto;
+}
+.hits-title { margin: 0; padding: 0 4px; font-size: var(--f12); line-height: 1.2; color: var(--muted); font-weight: 600; }
+.hit { display: flex; align-items: center; gap: 10px; padding: 2px 4px; }
+.hit-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hit-name { font-size: var(--f13); line-height: 1.2; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hit-sub { font-size: var(--f12); line-height: 1.2; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hit .chan-avatar { width: 32px; height: 32px; font-size: 13px; }
+
 .feed {
   flex: 1; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain;
-  scrollbar-width: none; background: var(--bg);
+  scrollbar-width: none; background: var(--bg); -webkit-overflow-scrolling: touch;
 }
 .feed::-webkit-scrollbar { display: none; }
 .card {
-  position: relative; width: 100%; height: 100%; overflow: hidden;
+  position: relative; width: 100%; height: 100%; overflow: hidden; outline: none;
   scroll-snap-align: start; scroll-snap-stop: always; background: var(--bg-2); isolation: isolate;
 }
+.card:focus { outline: none; }
 .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; user-select: none; }
 .player-frame {
   position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1;
@@ -105,13 +139,17 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 .shade {
   position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: linear-gradient(180deg, rgba(10,12,15,.50) 0%, rgba(10,12,15,0) 24%, rgba(10,12,15,0) 42%, rgba(10,12,15,.55) 66%, rgba(10,12,15,.88) 84%, rgba(10,12,15,.96) 100%);
+  background: linear-gradient(180deg, rgba(10,12,15,.45) 0%, rgba(10,12,15,0) 22%, rgba(10,12,15,0) 48%, rgba(10,12,15,.5) 72%, rgba(10,12,15,.86) 88%, rgba(10,12,15,.95) 100%);
 }
-.badge-today {
-  position: absolute; top: 16px; left: 16px; z-index: 3;
-  background: var(--accent); color: #fff; font-size: var(--f14); font-weight: 700;
-  padding: 7px 12px; border-radius: 999px; line-height: 1.2;
+.badges {
+  position: absolute; top: 14px; left: 14px; z-index: 3;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
 }
+.badge-today, .badge-sub {
+  background: var(--accent); color: #fff; font-size: var(--f12); font-weight: 700;
+  padding: 5px 10px; border-radius: 999px; line-height: 1.2; white-space: nowrap;
+}
+.badge-sub { background: #1C7A4D; }
 #feed[data-filtered="true"] .badge-today { display: none; }
 
 .play {
@@ -126,38 +164,45 @@ a { -webkit-tap-highlight-color: transparent; }
 .card.is-active .play { display: none; }
 
 .sound-badge {
-  position: absolute; top: 16px; right: 16px; z-index: 3;
+  position: absolute; top: 14px; right: 14px; z-index: 3;
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
   border-radius: 999px; border: 1px solid rgba(255,255,255,.38); background: rgba(14,16,19,.78);
-  color: #fff; font-size: var(--f14); font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap;
+  color: #fff; font-size: var(--f12); font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap;
 }
 .sound-badge svg { width: 18px; height: 18px; display: block; }
 .sound-badge:active { background: rgba(44,99,214,.9); }
 
-.card-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: flex-end; gap: 6px; padding: 0 8px 12px 16px; }
-.textcol { flex: 1; min-width: 0; }
+/* 설명 문구 오버레이 — 활성화되면 잠시 보였다가 사라짐 */
+.card-bottom {
+  position: absolute; left: 0; right: 70px; bottom: 0; z-index: 3;
+  padding: 0 0 10px 14px;
+  transition: opacity .4s ease, transform .4s ease;
+  will-change: opacity, transform;
+}
+.card-bottom.is-hidden { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.textcol { min-width: 0; }
 .card h2 {
-  margin: 0; font-size: var(--f22); line-height: 1.24; font-weight: 700; letter-spacing: -.015em; color: #fff;
+  margin: 0; font-size: var(--f15); line-height: 1.22; font-weight: 700; letter-spacing: -.01em; color: #fff;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.channel { margin: 8px 0 0; font-size: var(--f14); line-height: 1.3; color: #E2E6EE; font-weight: 500; }
-.meta { margin: 2px 0 0; font-size: var(--f14); line-height: 1.3; color: #C6CDDA; }
-.why { margin: 8px 0 0; font-size: var(--f14); line-height: 1.35; color: #DCE4F7; }
+.channel { margin: 5px 0 0; font-size: var(--f12); line-height: 1.2; color: #E2E6EE; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { margin: 2px 0 0; font-size: var(--f12); line-height: 1.2; color: #C6CDDA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.why { margin: 4px 0 0; font-size: var(--f12); line-height: 1.2; color: #DCE4F7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .why b { color: var(--accent-ink); font-weight: 700; }
 .yt-open {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: 2px;
-  font-size: var(--f14); font-weight: 600; color: var(--accent-ink); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0;
+  font-size: var(--f12); font-weight: 600; line-height: 1.2; color: var(--accent-ink); text-decoration: none;
 }
 .yt-open:active { opacity: .75; }
 
-.rail { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rail { position: absolute; right: 8px; bottom: 12px; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .act {
   width: 48px; min-height: 44px; padding: 6px 0; border: 0; border-radius: 12px; background: transparent;
   color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
 }
 .act svg { width: 24px; height: 24px; display: block; }
 .act:active { background: rgba(255,255,255,.12); }
-.act-num { font-size: var(--f14); line-height: 1.1; font-weight: 600; color: #E7EBF3; }
+.act-num { font-size: var(--f12); line-height: 1.1; font-weight: 600; color: #E7EBF3; }
 .save-btn.is-saved { color: var(--accent-ink); }
 .save-btn.is-saved svg { fill: currentColor; }
 .save-btn.is-saved .act-num { color: var(--accent-ink); }
@@ -168,41 +213,67 @@ a { -webkit-tap-highlight-color: transparent; }
 .mute-btn.is-unmuted .ico-muted { display: none; }
 .mute-btn.is-unmuted .ico-sound { display: block; }
 .mute-btn.is-unmuted { color: var(--accent-ink); }
-.act-label { font-size: 12px; line-height: 1.15; font-weight: 600; color: #E7EBF3; text-align: center; white-space: nowrap; letter-spacing: -.02em; }
+.act-label { font-size: 11px; line-height: 1.15; font-weight: 600; color: #E7EBF3; text-align: center; white-space: nowrap; letter-spacing: -.02em; }
 
 .feed .empty { height: 100%; }
 
+/* ── 채널 구독 탭 ── */
+#view-subs { overflow-y: auto; background: var(--bg); display: block; }
+.subs-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 8px; }
+.subs-head h2 { margin: 0; font-size: var(--f20); font-weight: 700; line-height: 1.2; }
+.subs-count { font-size: var(--f13); font-weight: 700; line-height: 1.2; color: var(--accent-ink); }
+.subs-search { padding: 0 16px 8px; }
+.subs-hint { margin: 0; padding: 0 16px 8px; font-size: var(--f12); line-height: 1.25; color: var(--muted); }
+.chan-list { list-style: none; margin: 0; padding: 0 8px 16px; }
+.chan-item { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-bottom: 1px solid #1A1E26; }
+.chan-item:last-child { border-bottom: 0; }
+.chan-avatar {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; background: #263042; color: #DCE4F7;
+  display: grid; place-items: center; font-size: var(--f15); font-weight: 700; overflow: hidden;
+}
+.chan-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chan-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.chan-name { font-size: var(--f14); line-height: 1.2; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chan-sub { font-size: var(--f12); line-height: 1.2; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub-btn {
+  flex: none; min-height: 44px; min-width: 68px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid #47526A; background: transparent; color: #fff;
+  font-size: var(--f13); font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap;
+}
+.sub-btn:active { background: rgba(255,255,255,.08); }
+.sub-btn[aria-pressed="true"] { background: #1C7A4D; border-color: #1C7A4D; color: #fff; }
+
 /* ── 저장 탭 ── */
 #view-saved { overflow-y: auto; background: var(--bg); display: block; }
-.saved-head { display: flex; align-items: baseline; gap: 10px; padding: 18px 16px 8px; }
-.saved-head h2 { margin: 0; font-size: var(--f20); font-weight: 700; }
-.saved-head .count { font-size: var(--f28); font-weight: 700; line-height: 1; color: var(--accent-ink); }
+.saved-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 8px; }
+.saved-head h2 { margin: 0; font-size: var(--f20); font-weight: 700; line-height: 1.2; }
+.saved-head .count { font-size: var(--f22); font-weight: 700; line-height: 1; color: var(--accent-ink); }
 .saved-list { list-style: none; margin: 0; padding: 0 8px 16px; }
 .saved-item { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #1A1E26; }
 .saved-item:last-child { border-bottom: 0; }
-.saved-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 8px; min-height: 72px; color: inherit; text-decoration: none; border-radius: 12px; }
+.saved-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px; min-height: 64px; color: inherit; text-decoration: none; border-radius: 12px; }
 .saved-link:active { background: rgba(255,255,255,.06); }
-.saved-thumb { flex: none; width: 54px; height: 96px; object-fit: cover; border-radius: 8px; background: var(--line); display: block; }
-.saved-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.saved-thumb { flex: none; width: 48px; height: 85px; object-fit: cover; border-radius: 8px; background: var(--line); display: block; }
+.saved-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .saved-title {
-  font-size: var(--f16); font-weight: 600; line-height: 1.3; color: #fff;
+  font-size: var(--f14); font-weight: 600; line-height: 1.25; color: #fff;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.saved-sub { font-size: var(--f14); line-height: 1.35; color: var(--muted); }
+.saved-sub { font-size: var(--f12); line-height: 1.2; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .saved-remove { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--accent-ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .saved-remove svg { width: 24px; height: 24px; }
 .saved-remove:active { background: rgba(255,255,255,.08); }
 
-.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 64px 24px; }
-.empty-title { margin: 0; font-size: var(--f18); font-weight: 600; color: #E7EBF3; }
-.empty-sub { margin: 0; font-size: var(--f14); color: var(--muted); }
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 48px 24px; }
+.empty-title { margin: 0; font-size: var(--f16); font-weight: 600; line-height: 1.25; color: #E7EBF3; }
+.empty-sub { margin: 0; font-size: var(--f13); line-height: 1.3; color: var(--muted); }
 
 /* ── 하단 탭바 ── */
 .tabbar { flex: none; display: flex; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
 .tab {
   flex: 1; min-height: 56px; padding: 6px 0 8px; border: 0; background: transparent; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  color: #8E97A8; font-size: var(--f14); font-weight: 600;
+  color: #8E97A8; font-size: var(--f12); font-weight: 600; line-height: 1.2;
 }
 .tab svg { width: 24px; height: 24px; display: block; }
 .tab[aria-selected="true"] { color: var(--accent-ink); }
@@ -212,24 +283,24 @@ a { -webkit-tap-highlight-color: transparent; }
 .sheet-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
 .sheet {
   width: 100%; max-width: 420px; background: var(--bg-2); border-top: 1px solid #2A3040;
-  border-radius: 16px 16px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 16px 16px 0 0; padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
 }
-.sheet h2 { margin: 0 0 10px; font-size: var(--f18); font-weight: 700; line-height: 1.35; }
-.sheet p { margin: 0 0 8px; font-size: var(--f14); line-height: 1.6; color: #C7CEDB; }
+.sheet h2 { margin: 0 0 8px; font-size: var(--f16); font-weight: 700; line-height: 1.3; }
+.sheet p { margin: 0 0 6px; font-size: var(--f13); line-height: 1.45; color: #C7CEDB; }
 .sheet-meta { color: #E7EBF3 !important; font-weight: 600; }
 .sheet-link {
   display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 8px;
-  border: 1px solid #47526A; border-radius: 12px; color: var(--accent-ink); font-size: var(--f16);
+  border: 1px solid #47526A; border-radius: 12px; color: var(--accent-ink); font-size: var(--f14);
   font-weight: 600; text-decoration: none;
 }
 .sheet-link:active { background: rgba(255,255,255,.06); }
-.sheet-close { margin-top: 10px; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-size: var(--f16); font-weight: 600; cursor: pointer; }
+.sheet-close { margin-top: 8px; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-size: var(--f14); font-weight: 600; cursor: pointer; }
 .sheet-close:active { filter: brightness(.9); }
 
 .toast {
   position: absolute; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  max-width: calc(100% - 32px); padding: 10px 14px; border-radius: 10px; background: #232B3B; color: var(--text);
-  font-size: var(--f14); line-height: 1.4; text-align: center; z-index: 40; pointer-events: none;
+  max-width: calc(100% - 32px); padding: 9px 13px; border-radius: 10px; background: #232B3B; color: var(--text);
+  font-size: var(--f13); line-height: 1.3; text-align: center; z-index: 40; pointer-events: none;
   opacity: 0; transition: opacity .18s ease;
 }
 .toast.show { opacity: 1; }
@@ -247,6 +318,7 @@ a { -webkit-tap-highlight-color: transparent; }
       <span class="sample-chip">웹 테스트</span>
     </div>
     <p class="notice">카드 안에서 실제 유튜브 쇼츠가 바로 재생돼요</p>
+    <p class="sortnote" id="sortNote">최근 7일 · 반응 중심 인기순</p>
   </header>
 
   <div class="kwrow">
@@ -257,14 +329,24 @@ a { -webkit-tap-highlight-color: transparent; }
   <div class="searchbar" id="searchBar" hidden>
     <div class="field">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></svg>
-      <input id="searchInput" type="search" placeholder="제목·채널 검색" enterkeyhint="search" autocomplete="off" aria-label="제목·채널 검색">
+      <input id="searchInput" type="search" placeholder="영상·채널 검색 (예: 김치찌개, HBM)" enterkeyhint="search" autocomplete="off" aria-label="영상·채널 검색">
       <button class="iconbtn" id="searchClose" type="button" aria-label="검색 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="suggests" id="searchSuggests" role="group" aria-label="추천 검색어">
+      <span class="suggests-label">추천 검색어</span>
+      <button class="sug" type="button" data-q="김치찌개">김치찌개</button>
+      <button class="sug" type="button" data-q="HBM">HBM</button>
+      <button class="sug" type="button" data-q="붕어 낚시">붕어 낚시</button>
+      <button class="sug" type="button" data-q="스쿼트">스쿼트</button>
+      <button class="sug" type="button" data-q="감자전">감자전</button>
+      <button class="sug" type="button" data-q="푸쉬업">푸쉬업</button>
     </div>
   </div>
 
   <main class="main">
     <section class="view" id="view-feed" aria-label="피드">
-      <div class="feed" id="feed" data-current="s01">
+      <div class="channel-hits" id="channelHits" hidden aria-label="채널 검색 결과"></div>
+      <div class="feed" id="feed" data-current="s01" data-filtered="false">
     <article class="card" data-id="s01" data-video="iZyofxQlJ2k" data-title="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음" data-topic="요리" data-search="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음 다솔쿠 dasol coo 요리 김치찌개 레시피 shorts">
       <span class="badge-today">오늘의 한 개</span>
       <img class="thumb" src="thumb01.jpg" alt="" draggable="false" fetchpriority="high">
@@ -519,9 +601,28 @@ a { -webkit-tap-highlight-color: transparent; }
       </div>
     </article>
         <div class="empty" id="feedEmpty" hidden>
-          <p class="empty-title">조건에 맞는 영상이 없어요</p>
-          <p class="empty-sub">다른 키워드나 검색어로 찾아보세요</p>
+          <p class="empty-title" id="emptyTitle">조건에 맞는 영상이 없어요</p>
+          <p class="empty-sub" id="emptySub">다른 키워드나 검색어로 찾아보세요</p>
         </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-subs" aria-label="채널" hidden>
+      <div class="subs-head">
+        <h2>채널</h2>
+        <span class="subs-count" id="subsCount" aria-live="polite">구독 0</span>
+      </div>
+      <div class="subs-search">
+        <div class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+          <input id="channelSearch" type="search" placeholder="채널 이름·핸들 검색" enterkeyhint="search" autocomplete="off" aria-label="채널 검색">
+        </div>
+      </div>
+      <p class="subs-hint">구독한 채널의 영상은 피드에서 위로 올라와요 (가산점 ×1.3)</p>
+      <ul class="chan-list" id="channelList"></ul>
+      <div class="empty" id="channelEmpty" hidden>
+        <p class="empty-title">검색한 채널이 없어요</p>
+        <p class="empty-sub">다른 이름이나 핸들로 찾아보세요</p>
       </div>
     </section>
 
@@ -530,128 +631,7 @@ a { -webkit-tap-highlight-color: transparent; }
         <h2>저장한 영상</h2>
         <span class="count" id="savedCount" aria-live="polite">0</span>
       </div>
-      <ul class="saved-list" id="savedList" hidden>
-      <li class="saved-item" data-id="s01" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=iZyofxQlJ2k" target="_blank" rel="noopener" aria-label="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음 — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb01.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음</span>
-            <span class="saved-sub">요리 · 다솔쿠 DASOL COO</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s04" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=bpxHb61Y328" target="_blank" rel="noopener" aria-label="반도체 설명 이렇게 쉬워도 되나… HBM 한 번에 이해하기 #shorts — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb04.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">반도체 설명 이렇게 쉬워도 되나… HBM 한 번에 이해하기 #shorts</span>
-            <span class="saved-sub">반도체 · 삼성전자 반도체 뉴스룸</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s07" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=XTuKk2HZCBM" target="_blank" rel="noopener" aria-label="옥수수 확실하게 끼우는 방법! 붕어 낚시 할때 옥수수 제대로 끼우는 방법 — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb07.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">옥수수 확실하게 끼우는 방법! 붕어 낚시 할때 옥수수 제대로 끼우는 방법</span>
-            <span class="saved-sub">낚시 · 미라클</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s10" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=9rQYZvWYscg" target="_blank" rel="noopener" aria-label="계단오르기 제대로 하려면 이렇게 하세요! #shorts — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb10.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">계단오르기 제대로 하려면 이렇게 하세요! #shorts</span>
-            <span class="saved-sub">헬스 · 빅퀘스천 Big Questions</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s02" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=IAFX5dU80nQ" target="_blank" rel="noopener" aria-label="감자로만 바삭한 감자전 만들기 — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb02.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">감자로만 바삭한 감자전 만들기</span>
-            <span class="saved-sub">요리 · 리틀식탁 Little Table</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s05" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=d1dP13B15SY" target="_blank" rel="noopener" aria-label="모래가 반도체가 된다고? 웨이퍼 제조 한 방 정리! #shorts — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb05.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">모래가 반도체가 된다고? 웨이퍼 제조 한 방 정리! #shorts</span>
-            <span class="saved-sub">반도체 · 삼성전자 반도체 뉴스룸</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s08" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=ds1X3-S1uGY" target="_blank" rel="noopener" aria-label="초간단 낚시바늘 매듭 법!실전 10초컷~초보도 쉽게 — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb08.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">초간단 낚시바늘 매듭 법!실전 10초컷~초보도 쉽게</span>
-            <span class="saved-sub">낚시 · 1억낚시광</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s11" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=X0gS_vDX7cA" target="_blank" rel="noopener" aria-label="스쿼트할 때 무릎이 아픈이유 — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb11.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">스쿼트할 때 무릎이 아픈이유</span>
-            <span class="saved-sub">헬스 · 모멘트핏 록코치</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s03" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=Gktl_orbcp8" target="_blank" rel="noopener" aria-label="5분도 안걸리는 간장계란밥 — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb03.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">5분도 안걸리는 간장계란밥</span>
-            <span class="saved-sub">요리 · 리틀식탁 Little Table</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s06" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=tZLN2ymmcoU" target="_blank" rel="noopener" aria-label="메모리 반도체 가격 이때까지 오를 겁니다 #반도체 #HBM #삼성전자 #반도체주식 #반도체전망 #고영민연구원 — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb06.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">메모리 반도체 가격 이때까지 오를 겁니다 #반도체 #HBM #삼성전자 #반도체주식 #반도체전망 #고영민연구원</span>
-            <span class="saved-sub">반도체 · 와이스트릿 - 지식과 자산의 복리효과</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s09" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=X5mGIhANoZA" target="_blank" rel="noopener" aria-label="초보가 배스를 낚을 때🐟 — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb09.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">초보가 배스를 낚을 때🐟</span>
-            <span class="saved-sub">낚시 · 내용있네</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      <li class="saved-item" data-id="s12" hidden>
-        <a class="saved-link" href="https://www.youtube.com/watch?v=tLP4k0JKI8Q" target="_blank" rel="noopener" aria-label="푸쉬업 정자세 배우기 (4가지만 기억하세요) #Shorts — 피드에서 열어 재생">
-          <img class="saved-thumb" src="thumb12.jpg" alt="" loading="lazy">
-          <span class="saved-text">
-            <span class="saved-title">푸쉬업 정자세 배우기 (4가지만 기억하세요) #Shorts</span>
-            <span class="saved-sub">헬스 · 권일황TV - Fitness</span>
-          </span>
-        </a>
-        <button class="saved-remove" type="button" aria-label="저장 해제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </li>
-      </ul>
+      <ul class="saved-list" id="savedList" hidden></ul>
       <div class="empty" id="savedEmpty">
         <p class="empty-title">저장한 영상이 없어요</p>
         <p class="empty-sub">피드에서 북마크 아이콘을 눌러 저장해 보세요</p>
@@ -661,6 +641,7 @@ a { -webkit-tap-highlight-color: transparent; }
 
   <nav class="tabbar" role="tablist" aria-label="하단 탭">
     <button class="tab" id="tabFeed" type="button" role="tab" aria-selected="true" aria-controls="view-feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.6"/><path d="M10.2 8.8v6.4l5.2-3.2z" fill="currentColor" stroke="none"/></svg><span>피드</span></button>
+    <button class="tab" id="tabSubs" type="button" role="tab" aria-selected="false" aria-controls="view-subs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 6.2a3 3 0 0 1 0 5.6M17.5 14.4c1.7.6 2.8 2.1 3.2 4.6"/></svg><span>채널</span></button>
     <button class="tab" id="tabSaved" type="button" role="tab" aria-selected="false" aria-controls="view-saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg><span>저장</span></button>
   </nav>
 
@@ -672,7 +653,7 @@ a { -webkit-tap-highlight-color: transparent; }
     <h2 id="sheetTitle">실제 유튜브 쇼츠예요</h2>
     <p class="sheet-meta" id="sheetMeta"></p>
     <p>제목과 채널명은 유튜브 oEmbed에서 확인한 실제 정보이고, 조회수와 게시 시점은 유튜브 쇼츠 검색 결과에 표시된 값이에요.</p>
-    <p>브라우저 자동재생 정책 때문에 카드 안에서는 무음으로 시작해요. 카드 우측의 ‘소리 켜기’ 버튼이나 유튜브 플레이어 컨트롤로 소리를 켤 수 있어요.</p>
+    <p>브라우저 자동재생 정책 때문에 처음에는 무음으로 시작해요. 소리를 한 번 켜면 이 방문 세션 동안 다음 영상에서도 소리가 켜진 채로 재생돼요.</p>
     <a class="sheet-link" id="sheetLink" href="#" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
     <button class="sheet-close" id="sheetClose" type="button">닫기</button>
   </div>
@@ -681,67 +662,441 @@ a { -webkit-tap-highlight-color: transparent; }
 <script>
 (function () {
   'use strict';
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var feed = document.getElementById('feed');
-  var feedEmpty = document.getElementById('feedEmpty');
-  var searchBar = document.getElementById('searchBar');
-  var searchBtn = document.getElementById('searchBtn');
-  var searchInput = document.getElementById('searchInput');
-  var searchClose = document.getElementById('searchClose');
-  var viewFeed = document.getElementById('view-feed');
-  var viewSaved = document.getElementById('view-saved');
-  var tabFeed = document.getElementById('tabFeed');
-  var tabSaved = document.getElementById('tabSaved');
-  var savedList = document.getElementById('savedList');
-  var savedEmpty = document.getElementById('savedEmpty');
-  var savedCount = document.getElementById('savedCount');
-  var toast = document.getElementById('toast');
-  var backdrop = document.getElementById('sheetBackdrop');
-  var sheetClose = document.getElementById('sheetClose');
-  var sheetTitle = document.getElementById('sheetTitle');
-  var sheetMeta = document.getElementById('sheetMeta');
-  var sheetLink = document.getElementById('sheetLink');
-  var kwButtons = Array.prototype.slice.call(document.querySelectorAll('.kw'));
 
-  var state = { topic: '전체', query: '', tab: 'feed' };
-  var savedCache = {};
-  var activeCard = null;
-  var scrollTimer = null;
-  var suppressUntil = 0;
-  var feedScroll = 0;
+  var SUBS_KEY = 'shorts.subs.v1';
+  var SOUND_KEY = 'shorts.sound.v1';
+  var DEFAULT_SORT = '최근 7일 · 반응 중심 인기순';
+  var BONUS = 1.3;
+  var INFO_MS = 3000;
+  var SEARCH_DEBOUNCE = 150;
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var SVG = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19.2 12z" fill="currentColor"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5h12v15.5l-6-4.2-6 4.2z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v4.8"/><path d="M12 7.6v.3"/></svg>',
+    muted: '<svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></svg>',
+    sound: '<svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 7a7.2 7.2 0 0 1 0 10"/></svg>'
+  };
+
+  var feed = $('#feed');
+  var feedEmpty = $('#feedEmpty');
+  var emptyTitle = $('#emptyTitle');
+  var emptySub = $('#emptySub');
+  var channelHits = $('#channelHits');
+  var searchBar = $('#searchBar');
+  var searchBtn = $('#searchBtn');
+  var searchInput = $('#searchInput');
+  var searchClose = $('#searchClose');
+  var viewFeed = $('#view-feed');
+  var viewSaved = $('#view-saved');
+  var viewSubs = $('#view-subs');
+  var tabFeed = $('#tabFeed');
+  var tabSaved = $('#tabSaved');
+  var tabSubs = $('#tabSubs');
+  var savedList = $('#savedList');
+  var savedEmpty = $('#savedEmpty');
+  var savedCount = $('#savedCount');
+  var channelList = $('#channelList');
+  var channelEmpty = $('#channelEmpty');
+  var channelSearch = $('#channelSearch');
+  var subsCount = $('#subsCount');
+  var sortNote = $('#sortNote');
+  var toast = $('#toast');
+  var backdrop = $('#sheetBackdrop');
+  var sheetClose = $('#sheetClose');
+  var sheetTitle = $('#sheetTitle');
+  var sheetMeta = $('#sheetMeta');
+  var sheetLink = $('#sheetLink');
+  var kwButtons = $all('.kw');
 
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
     remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
+  var sess = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  var state = { topic: '전체', query: '', chanQuery: '', tab: 'feed' };
+  var videos = [];
+  var channels = [];
+  var cards = [];
+  var activeCard = null;
+  var feedScroll = 0;
+  var suppressUntil = 0;
+  var scrollTimer = null;
+  var infoTimer = null;
+  var infoCard = null;
+  var searchTimer = null;
+  var chanTimer = null;
+  var activateTimer = null;
+  var io = null;
+  var lastPlayerState = -1;
+  var keyboardNav = false;
+  var soundOn = sess.get(SOUND_KEY) === '1';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmtKo(n) {
+    if (n == null || n === '' || isNaN(Number(n))) return '';
+    n = Number(n);
+    if (n >= 100000000) { var e = n / 100000000; return (Math.round(e * 10) / 10) + '억'; }
+    if (n >= 10000) { var m = n / 10000; return (Math.round(m * 10) / 10) + '만'; }
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function ageTextFromDays(d) {
+    d = Number(d);
+    if (isNaN(d)) return '';
+    if (d <= 0) return '오늘';
+    if (d < 7) return d + '일 전';
+    if (d < 30) return Math.max(1, Math.round(d / 7)) + '주 전';
+    if (d < 365) return Math.max(1, Math.round(d / 30)) + '개월 전';
+    return Math.max(1, Math.round(d / 365)) + '년 전';
+  }
+  function buildMeta(v) {
+    var parts = [];
+    if (v.views != null) parts.push('조회수 ' + fmtKo(v.views) + '회');
+    if (v.likes != null) parts.push('좋아요 ' + fmtKo(v.likes));
+    var age = '';
+    if (v.ageDays != null) age = ageTextFromDays(v.ageDays);
+    else if (v.publishedAt) {
+      var t = Date.parse(v.publishedAt);
+      if (!isNaN(t)) age = ageTextFromDays(Math.max(0, Math.floor((Date.now() - t) / 86400000)));
+    }
+    if (age) parts.push(age);
+    if (v.subscribers != null) parts.push('구독자 ' + fmtKo(v.subscribers));
+    return parts.join(' · ');
+  }
+  function searchHay(v) {
+    return (v.title + ' ' + v.channel + ' ' + v.topic + ' ' + v.searchQuery).toLowerCase();
+  }
+  function normalizeVideo(v, i) {
+    var vid = v.id || v.videoId || '';
+    var nv = {
+      id: vid, vid: vid, title: v.title || '', channel: v.channel || '', channelId: v.channelId || null,
+      topic: v.topic || '', searchQuery: v.searchQuery || '',
+      thumb: v.thumb || ('https://i.ytimg.com/vi/' + vid + '/oar2.jpg'),
+      watchUrl: v.watchUrl || ('https://www.youtube.com/watch?v=' + vid),
+      metaText: buildMeta(v),
+      score: (typeof v.score === 'number') ? v.score : (Number(v.score) || 0),
+      subscribers: v.subscribers != null ? v.subscribers : null,
+      likes: v.likes != null ? v.likes : null,
+      views: v.views != null ? v.views : null,
+      ageDays: v.ageDays != null ? v.ageDays : null,
+      publishedAt: v.publishedAt || null,
+      baseIndex: i
+    };
+    nv.hay = searchHay(nv);
+    return nv;
+  }
+  function normalizeChannel(c) {
+    var name = c.name || '';
+    var key = c.channelId || c.handle || ('name:' + name);
+    return {
+      key: key, channelId: c.channelId || null, handle: c.handle || '', name: name,
+      subscribers: c.subscribers != null ? c.subscribers : null,
+      avatar: c.avatar || null, url: c.url || ''
+    };
+  }
+  function channelsFromVideos(list) {
+    var map = {}, out = [];
+    list.forEach(function (v) {
+      var key = v.channelId || ('name:' + v.channel);
+      if (!map[key]) {
+        map[key] = { key: key, channelId: v.channelId, handle: '', name: v.channel, subscribers: v.subscribers != null ? v.subscribers : null, avatar: null, url: '' };
+        out.push(map[key]);
+      } else if (map[key].subscribers == null && v.subscribers != null) {
+        map[key].subscribers = v.subscribers;
+      }
+    });
+    return out;
+  }
+
+  /* ── 초기 인라인 카드(폴백)를 읽어 데이터로 ── */
+  function parseFallbackVideos() {
+    var out = [];
+    $all('#feed .card').forEach(function (c, i) {
+      var title = c.dataset.title || '';
+      var chText = c.querySelector('.channel') ? c.querySelector('.channel').textContent : '';
+      var parts = chText.split(' · ');
+      var topic = c.dataset.topic || '';
+      var channel = chText;
+      if (parts.length > 1) {
+        topic = parts[parts.length - 1];
+        channel = parts.slice(0, parts.length - 1).join(' · ');
+      }
+      var whyEl = c.querySelector('.why');
+      var q = whyEl ? whyEl.textContent.replace(/^\s*찾은 검색어\s*·\s*/, '').trim() : '';
+      var img = c.querySelector('.thumb');
+      var a = c.querySelector('.yt-open');
+      var nv = {
+        id: c.dataset.id, vid: c.dataset.video, title: title, channel: channel, channelId: null,
+        topic: topic, searchQuery: q,
+        thumb: img ? img.getAttribute('src') : '',
+        watchUrl: a ? a.getAttribute('href') : ('https://www.youtube.com/watch?v=' + c.dataset.video),
+        metaText: c.querySelector('.meta') ? c.querySelector('.meta').textContent : '',
+        score: 1000 - i, subscribers: null, likes: null, views: null, ageDays: null, publishedAt: null, baseIndex: i
+      };
+      nv.hay = searchHay(nv);
+      out.push(nv);
+    });
+    return out;
+  }
+
+  /* ── 구독 (localStorage) ── */
+  function getSubs() {
+    try { var a = JSON.parse(store.get(SUBS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function setSubs(arr) { store.set(SUBS_KEY, JSON.stringify(arr)); }
+  function isChannelSubscribed(ch) { return getSubs().indexOf(ch.key) !== -1; }
+  function isVideoSubscribed(v) {
+    var subs = getSubs();
+    if (!subs.length) return false;
+    if (v.channelId && subs.indexOf(v.channelId) !== -1) return true;
+    if (subs.indexOf('name:' + v.channel) !== -1) return true;
+    for (var i = 0; i < channels.length; i++) {
+      var ch = channels[i];
+      if (subs.indexOf(ch.key) !== -1 && ch.name === v.channel) return true;
+    }
+    return false;
+  }
+  function findChannel(key) {
+    for (var i = 0; i < channels.length; i++) if (channels[i].key === key) return channels[i];
+    return null;
+  }
+  function toggleSub(key) {
+    var ch = findChannel(key);
+    if (!ch) return;
+    var subs = getSubs();
+    var i = subs.indexOf(key);
+    if (i === -1) subs.push(key); else subs.splice(i, 1);
+    setSubs(subs);
+    renderChannels();
+    renderFeed({ keep: true });
+    showToast(i === -1 ? (ch.name + ' 구독했어요 · 피드에서 위로 올라와요') : (ch.name + ' 구독을 해제했어요'));
+  }
+  function channelSubText(ch) {
+    var parts = [];
+    if (ch.handle) parts.push(ch.handle);
+    if (ch.subscribers != null) parts.push('구독자 ' + fmtKo(ch.subscribers));
+    return parts.join(' · ') || '채널';
+  }
+
+  /* ── 정렬: score 내림차순 + 구독 채널 ×1.3 (원래 score 보존) ── */
+  function sortedVideos() {
+    var subs = getSubs();
+    return videos.map(function (v, i) {
+      var sub = isVideoSubscribed(v);
+      return { v: v, sub: sub, eff: v.score * (sub ? BONUS : 1), i: i };
+    }).sort(function (a, b) {
+      if (b.eff !== a.eff) return b.eff - a.eff;
+      return a.i - b.i;
+    });
+  }
+  function matchesTopic(v) { return state.topic === '전체' || v.topic === state.topic; }
+  function matchesQuery(v, q) {
+    if (!q) return true;
+    var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i = 0; i < tokens.length; i++) if (v.hay.indexOf(tokens[i]) === -1) return false;
+    return true;
+  }
+  function channelMatches(ch, q) {
+    if (!q) return false;
+    var hay = (ch.name + ' ' + ch.handle + ' ' + (ch.channelId || '')).toLowerCase();
+    var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) === -1) return false;
+    return true;
+  }
+
+  /* ── 카드 렌더 ── */
+  function cardHTML(v, sub, first) {
+    var title = esc(v.title);
+    var badges = '';
+    if (first || sub) {
+      badges = '<div class="badges">' +
+        (first ? '<span class="badge-today">오늘의 한 개</span>' : '') +
+        (sub ? '<span class="badge-sub">구독</span>' : '') +
+      '</div>';
+    }
+    return '<article class="card" tabindex="-1" data-id="' + esc(v.id) + '" data-video="' + esc(v.vid) +
+      '" data-title="' + title + '" data-topic="' + esc(v.topic) + '" data-channel="' + esc(v.channel) +
+      '" data-search="' + esc(v.hay) + '" data-score="' + esc(String(v.score)) + '" data-sub="' + (sub ? '1' : '0') + '">' +
+      badges +
+      '<img class="thumb" src="' + esc(v.thumb) + '" alt="" draggable="false"' + (first ? ' fetchpriority="high"' : '') + '>' +
+      '<div class="shade" aria-hidden="true"></div>' +
+      '<button class="play" type="button" aria-label="' + title + ' — 카드 안에서 재생">' + SVG.play + '</button>' +
+      '<button class="sound-badge" type="button" hidden aria-label="무음으로 재생 중입니다. 눌러서 소리 켜기">' + SVG.muted + '<span>무음 재생 중 · 소리 켜기</span></button>' +
+      '<div class="card-bottom">' +
+        '<div class="textcol">' +
+          '<h2>' + title + '</h2>' +
+          '<p class="channel">' + esc(v.channel) + ' · ' + esc(v.topic) + '</p>' +
+          '<p class="meta">' + esc(v.metaText) + '</p>' +
+          '<p class="why"><b>찾은 검색어</b> · ' + esc(v.searchQuery) + '</p>' +
+          '<a class="yt-open" href="' + esc(v.watchUrl) + '" target="_blank" rel="noopener">유튜브에서 열기 <span aria-hidden="true">↗</span></a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rail">' +
+        '<button class="act mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기">' + SVG.muted + SVG.sound + '<span class="act-label">소리 켜기</span></button>' +
+        '<button class="act save-btn" type="button" aria-pressed="false" aria-label="저장">' + SVG.bookmark + '</button>' +
+        '<button class="act share-btn" type="button" aria-label="공유">' + SVG.share + '</button>' +
+        '<button class="act info-btn" type="button" aria-label="정보">' + SVG.info + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderFeed(opts) {
+    opts = opts || {};
+    var keepId = null;
+    if (opts.keep) {
+      keepId = (activeCard && activeCard.dataset.id) || feed.dataset.current || null;
+    }
+    var q = state.query.trim();
+    var sorted = sortedVideos();
+    var visible = sorted.filter(function (s) { return matchesTopic(s.v) && matchesQuery(s.v, q); });
+
+    deactivateAll();
+    $all('#feed .card').forEach(function (n) { n.parentNode.removeChild(n); });
+    feed.insertAdjacentHTML('afterbegin', visible.map(function (s, idx) { return cardHTML(s.v, s.sub, idx === 0); }).join(''));
+    cards = $all('#feed .card');
+
+    feed.dataset.filtered = (state.topic !== '전체' || q) ? 'true' : 'false';
+
+    renderChannelHits();
+    applySavedUI();
+
+    if (visible.length === 0) {
+      feedEmpty.hidden = false;
+      var hits = q ? channels.filter(function (ch) { return channelMatches(ch, q); }).length : 0;
+      if (q && hits === 0) {
+        emptyTitle.textContent = '이 키워드는 다음 갱신에 반입됩니다';
+        emptySub.textContent = '지금 피드에 없는 키워드예요 · 추천 검색어를 눌러 보세요';
+      } else if (q) {
+        emptyTitle.textContent = '채널은 찾았지만 지금 영상이 없어요';
+        emptySub.textContent = '구독해 두면 다음 갱신에 이 채널 영상이 위로 올라와요';
+      } else {
+        emptyTitle.textContent = '조건에 맞는 영상이 없어요';
+        emptySub.textContent = '다른 키워드나 검색어로 찾아보세요';
+      }
+    } else {
+      feedEmpty.hidden = true;
+    }
+
+    suppressScrollFor(180);
+    updateCurrent();
+    observeCards();
+    if (keepId) {
+      if (state.tab === 'feed' && feed.clientHeight > 0) {
+        var idx = -1;
+        cards.forEach(function (c, i) { if (c.dataset.id === keepId) idx = i; });
+        feed.scrollTop = idx >= 0 ? idx * feed.clientHeight : 0;
+        updateCurrent();
+      } else {
+        feed.dataset.pendingId = keepId;
+      }
+    } else {
+      feed.scrollTop = 0;
+      updateCurrent();
+    }
+    if (state.tab === 'feed') scheduleActivate();
+  }
+
+  function renderChannelHits() {
+    var q = state.query.trim();
+    if (!q) { channelHits.hidden = true; channelHits.innerHTML = ''; return; }
+    var hits = channels.filter(function (ch) { return channelMatches(ch, q); }).slice(0, 3);
+    if (!hits.length) { channelHits.hidden = true; channelHits.innerHTML = ''; return; }
+    channelHits.hidden = false;
+    channelHits.innerHTML = '<p class="hits-title">채널 검색 결과</p>' + hits.map(function (ch) {
+      var on = isChannelSubscribed(ch);
+      return '<div class="hit" data-key="' + esc(ch.key) + '">' + avatarHTML(ch) +
+        '<span class="hit-text"><span class="hit-name">' + esc(ch.name) + '</span><span class="hit-sub">' + esc(channelSubText(ch)) + '</span></span>' +
+        '<button class="sub-btn" type="button" data-sub-key="' + esc(ch.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(ch.name) + (on ? ' 구독 해제' : ' 구독') + '">' + (on ? '구독중' : '구독') + '</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function avatarHTML(ch) {
+    var a = ch.avatar;
+    var letter = (ch.name || '?').trim().charAt(0) || '?';
+    if (a && (/^https?:\/\//.test(a) || /\.(jpe?g|png|webp|gif)$/i.test(a))) {
+      return '<span class="chan-avatar" aria-hidden="true" data-letter="' + esc(letter) + '"><img class="chan-avatar-img" src="' + esc(a) + '" alt="" loading="lazy"></span>';
+    }
+    return '<span class="chan-avatar" aria-hidden="true">' + esc(letter) + '</span>';
+  }
+  // 아바타 이미지가 없으면(파일 없음 등) 이름 첫 글자로 대체
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('chan-avatar-img')) {
+      var p = t.parentNode;
+      if (p && p.classList && p.classList.contains('chan-avatar')) p.textContent = p.getAttribute('data-letter') || '?';
+    }
+  }, true);
+
+  function renderChannels() {
+    var q = state.chanQuery.trim();
+    var subs = getSubs();
+    var list = channels.filter(function (ch) { return !q || channelMatches(ch, q); }).slice();
+    list.sort(function (a, b) {
+      var as = subs.indexOf(a.key) !== -1 ? 0 : 1, bs = subs.indexOf(b.key) !== -1 ? 0 : 1;
+      if (as !== bs) return as - bs;
+      var asub = a.subscribers == null ? -1 : a.subscribers, bsub = b.subscribers == null ? -1 : b.subscribers;
+      if (bsub !== asub) return bsub - asub;
+      return String(a.name).localeCompare(String(b.name));
+    });
+    channelList.innerHTML = list.map(function (ch) {
+      var on = subs.indexOf(ch.key) !== -1;
+      return '<li class="chan-item" data-key="' + esc(ch.key) + '">' + avatarHTML(ch) +
+        '<span class="chan-text"><span class="chan-name">' + esc(ch.name) + '</span><span class="chan-sub">' + esc(channelSubText(ch)) + '</span></span>' +
+        '<button class="sub-btn" type="button" data-sub-key="' + esc(ch.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(ch.name) + (on ? ' 구독 해제' : ' 구독') + '">' + (on ? '구독중' : '구독') + '</button>' +
+      '</li>';
+    }).join('');
+    channelEmpty.hidden = list.length > 0;
+    subsCount.textContent = '구독 ' + channels.filter(function (ch) { return subs.indexOf(ch.key) !== -1; }).length;
+  }
 
   /* ── 저장 ── */
+  function savedItemHTML(v) {
+    return '<li class="saved-item" data-id="' + esc(v.id) + '">' +
+      '<a class="saved-link" href="' + esc(v.watchUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(v.title) + ' — 피드에서 열어 재생">' +
+        '<img class="saved-thumb" src="' + esc(v.thumb) + '" alt="" loading="lazy">' +
+        '<span class="saved-text"><span class="saved-title">' + esc(v.title) + '</span><span class="saved-sub">' + esc(v.topic) + ' · ' + esc(v.channel) + '</span></span>' +
+      '</a>' +
+      '<button class="saved-remove" type="button" aria-label="저장 해제">' + SVG.close + '</button>' +
+    '</li>';
+  }
+  function renderSaved() {
+    var list = sortedVideos().map(function (s) { return s.v; }).filter(function (v) { return store.get('s|' + v.id) === '1'; });
+    savedList.innerHTML = list.map(savedItemHTML).join('');
+    savedCount.textContent = String(list.length);
+    savedList.hidden = list.length === 0;
+    savedEmpty.hidden = list.length > 0;
+  }
   function applySavedUI() {
-    savedCache = {};
-    var n = 0;
     cards.forEach(function (c) {
-      var id = c.dataset.id;
-      var on = store.get('s|' + id) === '1';
-      savedCache[id] = on;
-      if (on) n++;
+      var on = store.get('s|' + c.dataset.id) === '1';
       var b = c.querySelector('.save-btn');
+      if (!b) return;
       b.classList.toggle('is-saved', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.setAttribute('aria-label', on ? '저장 해제' : '저장');
-      var li = document.querySelector('.saved-item[data-id="' + id + '"]');
-      if (li) li.hidden = !on;
     });
-    savedCount.textContent = String(n);
-    savedList.hidden = n === 0;
-    savedEmpty.hidden = n > 0;
+    if (state.tab === 'saved') renderSaved();
   }
-
   function toggleSave(id) {
-    if (store.get('s|' + id) === '1') store.remove('s|' + id);
-    else store.set('s|' + id, '1');
+    var on = store.get('s|' + id) === '1';
+    if (on) store.remove('s|' + id); else store.set('s|' + id, '1');
     applySavedUI();
-    showToast(store.get('s|' + id) === '1' ? '저장했어요' : '저장을 해제했어요');
+    if (state.tab === 'saved') renderSaved();
+    showToast(on ? '저장을 해제했어요' : '저장했어요');
   }
 
   var toastTimer = null;
@@ -752,11 +1107,8 @@ a { -webkit-tap-highlight-color: transparent; }
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
   }
 
-  /* ── 피드 / 스크롤 ── */
-  function visibleCards() {
-    return cards.filter(function (c) { return !c.hidden; });
-  }
-
+  /* ── 피드 스크롤 / 자동 활성화 ── */
+  function visibleCards() { return cards.filter(function (c) { return !c.hidden; }); }
   function currentCard() {
     var h = feed.clientHeight;
     if (!h) return null;
@@ -767,53 +1119,95 @@ a { -webkit-tap-highlight-color: transparent; }
     if (idx >= vis.length) idx = vis.length - 1;
     return vis[idx];
   }
-
   function updateCurrent() {
     var c = currentCard();
     if (!c) return;
-    var prev = feed.dataset.current;
     feed.dataset.current = c.dataset.id;
-    if (prev !== c.dataset.id) {
-      // moved to another card mid-scroll → stop the previous iframe right away
-      deactivateAll();
-    }
   }
-
   function suppressScrollFor(ms) {
     suppressUntil = Date.now() + (ms || 250);
     if (scrollTimer) { clearTimeout(scrollTimer); scrollTimer = null; }
   }
-
   function onScroll() {
     window.requestAnimationFrame(updateCurrent);
-    if (Date.now() < suppressUntil) return;
-    if (scrollTimer) clearTimeout(scrollTimer);
+    clearTimeout(scrollTimer);
     scrollTimer = setTimeout(function () {
       scrollTimer = null;
       if (state.tab !== 'feed' || Date.now() < suppressUntil) return;
       var c = currentCard();
+      if (!c) return;
+      if (keyboardNav) { keyboardNav = false; try { c.focus({ preventScroll: true }); } catch (e) {} }
+      if (activeCard !== c) activateCard(c);
+    }, 140);
+  }
+  function scheduleActivate() {
+    clearTimeout(activateTimer);
+    activateTimer = setTimeout(function () {
+      activateTimer = null;
+      if (state.tab !== 'feed') return;
+      var c = currentCard();
       if (c && activeCard !== c) activateCard(c);
-    }, 200);
+    }, 110);
+  }
+  function observeCards() {
+    if (typeof IntersectionObserver === 'undefined') return;
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        if (state.tab !== 'feed') return;
+        entries.forEach(function (en) {
+          var c = en.target;
+          if (c.hidden) return;
+          if (en.isIntersecting && en.intersectionRatio >= 0.55) {
+            if (activeCard !== c) activateCard(c);
+          } else if (!en.isIntersecting && activeCard === c) {
+            deactivateAll();
+          }
+        });
+      }, { root: feed, threshold: [0, 0.55, 1] });
+    }
+    io.disconnect();
+    cards.forEach(function (c) { io.observe(c); });
+  }
+
+  /* ── 설명 문구 오버레이: 보였다가 사라짐 ── */
+  function setInfoHidden(card, hidden) {
+    var cb = card.querySelector('.card-bottom');
+    if (!cb) return;
+    cb.classList.toggle('is-hidden', hidden);
+    if (hidden) { cb.setAttribute('aria-hidden', 'true'); cb.setAttribute('inert', ''); }
+    else { cb.removeAttribute('aria-hidden'); cb.removeAttribute('inert'); }
+  }
+  function showInfo(card, ms) {
+    if (!card) return;
+    clearTimeout(infoTimer);
+    infoCard = card;
+    setInfoHidden(card, false);
+    infoTimer = setTimeout(function () {
+      infoTimer = null;
+      if (infoCard === card) setInfoHidden(card, true);
+    }, ms == null ? INFO_MS : ms);
   }
 
   /* ── 유튜브 iframe 재생 ── */
-  function embedUrl(vid) {
-    var url = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=' + vid + '&enablejsapi=1';
+  function embedUrl(vid, muted) {
+    var url = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&mute=' + (muted ? 1 : 0) +
+      '&playsinline=1&rel=0&loop=1&playlist=' + vid + '&enablejsapi=1';
     try {
       if (location.origin && location.origin !== 'null') url += '&origin=' + encodeURIComponent(location.origin);
     } catch (e) {}
     return url;
   }
-
   function activateCard(card) {
     if (!card || card.hidden || state.tab !== 'feed') return;
     if (activeCard === card) return;
     deactivateAll();
     activeCard = card;
     var vid = card.dataset.video;
+    var muted = !soundOn;
+    lastPlayerState = -1;
     var frame = document.createElement('iframe');
     frame.className = 'player-frame';
-    frame.src = embedUrl(vid);
+    frame.src = embedUrl(vid, muted);
     frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
     frame.setAttribute('allowfullscreen', '');
     frame.setAttribute('frameborder', '0');
@@ -821,11 +1215,27 @@ a { -webkit-tap-highlight-color: transparent; }
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     var shade = card.querySelector('.shade');
     card.insertBefore(frame, shade);
+    frame.addEventListener('load', function () { postListening(card); });
     card.classList.add('is-active');
-    card.dataset.muted = '1';
+    postListening(card);
+    card.dataset.muted = muted ? '1' : '0';
+    card.dataset.activatedAt = String(Date.now());
     syncMuteUI(card);
+    showInfo(card, INFO_MS);
+    if (!muted) {
+      setTimeout(function () {
+        if (activeCard !== card) return;
+        if (card.dataset.muted === '0' && (lastPlayerState === 2 || lastPlayerState === -1 || lastPlayerState === 5)) {
+          soundOn = false;
+          sess.set(SOUND_KEY, '0');
+          card.dataset.muted = '1';
+          postCommand(card, 'mute', []);
+          syncMuteUI(card);
+          showToast('브라우저가 소리를 막아 무음으로 재생해요');
+        }
+      }, 4000);
+    }
   }
-
   function deactivateAll() {
     var frames = document.querySelectorAll('.player-frame');
     for (var i = 0; i < frames.length; i++) {
@@ -840,8 +1250,22 @@ a { -webkit-tap-highlight-color: transparent; }
       }
     });
     activeCard = null;
+    lastPlayerState = -1;
   }
-
+  function postListening(card) {
+    var send = function () {
+      if (activeCard !== card) return;
+      var fr = card.querySelector('.player-frame');
+      if (!fr || !fr.contentWindow) return;
+      try {
+        fr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytplayer', channel: 'widget' }), '*');
+      } catch (e) {}
+    };
+    send();
+    setTimeout(send, 400);
+    setTimeout(send, 1100);
+    setTimeout(send, 2300);
+  }
   function postCommand(card, func, args) {
     var f = card.querySelector('.player-frame');
     if (f && f.contentWindow) {
@@ -850,7 +1274,6 @@ a { -webkit-tap-highlight-color: transparent; }
       } catch (e) {}
     }
   }
-
   function syncMuteUI(card) {
     var active = card.classList.contains('is-active');
     var muted = card.dataset.muted !== '0';
@@ -865,57 +1288,55 @@ a { -webkit-tap-highlight-color: transparent; }
     }
     if (sb) sb.hidden = !(active && muted);
   }
-
   function setMuted(card, muted) {
     if (!card || activeCard !== card) return;
+    soundOn = !muted;
+    sess.set(SOUND_KEY, soundOn ? '1' : '0');
     card.dataset.muted = muted ? '1' : '0';
     postCommand(card, muted ? 'mute' : 'unMute', []);
     syncMuteUI(card);
-    showToast(muted ? '무음으로 돌렸어요' : '소리를 켰어요');
+    showToast(muted ? '무음으로 돌렸어요' : '소리를 켰어요 · 다음 영상도 소리 켜짐');
+  }
+  function handlePlayerState(st) {
+    if (!activeCard) return;
+    var prev = lastPlayerState;
+    lastPlayerState = st;
+    if (st === prev) return;
+    if (st === 2) {
+      // 영상 탭으로 일시정지 → 설명 문구를 다시 보여 주고 잠시 뒤 숨김
+      showInfo(activeCard, INFO_MS);
+    } else if (st === 1 && prev === 2) {
+      showInfo(activeCard, 1200);
+    }
   }
 
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://www.youtube.com') return;
     if (typeof e.data !== 'string') return;
-    try {
-      var d = JSON.parse(e.data);
-      if (d && d.event === 'infoDelivery' && d.info && typeof d.info.muted === 'boolean' && activeCard) {
+    if (!activeCard) return;
+    var af = activeCard.querySelector('.player-frame');
+    if (e.source && af && e.source !== af.contentWindow) return; // 이전 카드 iframe의 늦게 도착한 메시지 무시
+    var d;
+    try { d = JSON.parse(e.data); } catch (err) { return; }
+    if (!d) return;
+    if (d.event === 'onStateChange' && typeof d.info === 'number') handlePlayerState(d.info);
+    if (d.event === 'infoDelivery' && d.info) {
+      if (typeof d.info.muted === 'boolean') {
         var m = d.info.muted ? '1' : '0';
         if (activeCard.dataset.muted !== m) {
           activeCard.dataset.muted = m;
           syncMuteUI(activeCard);
         }
       }
-    } catch (err) {}
+      if (typeof d.info.playerState === 'number') handlePlayerState(d.info.playerState);
+    }
   }, false);
 
-  /* ── 필터 / 검색 ── */
-  function applyFilter() {
-    var q = state.query.trim().toLowerCase();
-    var visible = 0;
-    cards.forEach(function (c) {
-      var topicOk = state.topic === '전체' || c.dataset.topic === state.topic;
-      var queryOk = !q || c.dataset.search.indexOf(q) !== -1;
-      var show = topicOk && queryOk;
-      c.hidden = !show;
-      if (show) visible++;
-    });
-    feedEmpty.hidden = visible > 0;
-    feed.dataset.filtered = (state.topic !== '전체' || q) ? 'true' : 'false';
-    suppressScrollFor(250);
-    deactivateAll();
-    feed.scrollTop = 0;
-    updateCurrent();
+  /* ── 검색 / 필터 ── */
+  function runSearch() {
+    state.query = searchInput.value;
+    renderFeed();
   }
-
-  kwButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.topic = btn.dataset.topic;
-      kwButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      applyFilter();
-    });
-  });
-
   function openSearch() {
     searchBar.hidden = false;
     searchBtn.setAttribute('aria-expanded', 'true');
@@ -926,19 +1347,38 @@ a { -webkit-tap-highlight-color: transparent; }
     searchBtn.setAttribute('aria-expanded', 'false');
     searchInput.value = '';
     state.query = '';
-    applyFilter();
+    renderFeed();
   }
   searchBtn.addEventListener('click', function () {
     if (searchBar.hidden) openSearch(); else closeSearch();
   });
   searchClose.addEventListener('click', closeSearch);
   searchInput.addEventListener('input', function () {
-    state.query = searchInput.value;
-    applyFilter();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runSearch, SEARCH_DEBOUNCE);
   });
   searchInput.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeSearch();
     if (e.key === 'Enter') { try { searchInput.blur(); } catch (err) {} }
+  });
+
+  kwButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.topic = btn.dataset.topic;
+      kwButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      renderFeed();
+    });
+  });
+
+  channelSearch.addEventListener('input', function () {
+    clearTimeout(chanTimer);
+    chanTimer = setTimeout(function () {
+      state.chanQuery = channelSearch.value;
+      renderChannels();
+    }, SEARCH_DEBOUNCE);
+  });
+  channelSearch.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { channelSearch.value = ''; state.chanQuery = ''; renderChannels(); }
   });
 
   /* ── 탭 ── */
@@ -946,54 +1386,88 @@ a { -webkit-tap-highlight-color: transparent; }
     state.tab = tab;
     var isFeed = tab === 'feed';
     if (!isFeed) {
-      feedScroll = feed.scrollTop;
+      if (feed.clientHeight > 0) feedScroll = feed.scrollTop;
       suppressScrollFor(100);
       deactivateAll();
     }
     viewFeed.hidden = !isFeed;
-    viewSaved.hidden = isFeed;
+    viewSubs.hidden = tab !== 'subs';
+    viewSaved.hidden = tab !== 'saved';
     tabFeed.setAttribute('aria-selected', isFeed ? 'true' : 'false');
-    tabSaved.setAttribute('aria-selected', isFeed ? 'false' : 'true');
+    tabSubs.setAttribute('aria-selected', tab === 'subs' ? 'true' : 'false');
+    tabSaved.setAttribute('aria-selected', tab === 'saved' ? 'true' : 'false');
     if (isFeed) {
-      suppressScrollFor(250);
-      feed.scrollTop = feedScroll;
+      var pid = feed.dataset.pendingId;
+      if (pid) {
+        delete feed.dataset.pendingId;
+        var idx = -1;
+        cards.forEach(function (c, i) { if (c.dataset.id === pid) idx = i; });
+        feed.scrollTop = idx >= 0 ? idx * feed.clientHeight : 0;
+      } else {
+        feed.scrollTop = feedScroll;
+      }
+      suppressScrollFor(180);
       updateCurrent();
+      observeCards();
+      scheduleActivate();
+    } else if (tab === 'subs') {
+      renderChannels();
     } else {
-      applySavedUI();
+      renderSaved();
     }
   }
   tabFeed.addEventListener('click', function () { setTab('feed'); });
+  tabSubs.addEventListener('click', function () { setTab('subs'); });
   tabSaved.addEventListener('click', function () { setTab('saved'); });
 
   function openInFeed(id) {
-    var card = document.querySelector('.card[data-id="' + id + '"]');
-    if (!card) return;
-    if (card.hidden) {
+    var card = null;
+    cards.forEach(function (c) { if (c.dataset.id === id) card = c; });
+    if (!card) {
       state.topic = '전체';
       state.query = '';
       searchInput.value = '';
       kwButtons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.topic === '전체' ? 'true' : 'false'); });
-      applyFilter();
+      renderFeed();
+      cards.forEach(function (c) { if (c.dataset.id === id) card = c; });
     }
-    if (state.tab !== 'feed') {
-      suppressScrollFor(100);
-      setTab('feed');
-    }
+    if (!card) return;
+    if (state.tab !== 'feed') setTab('feed');
     var vis = visibleCards();
     var idx = vis.indexOf(card);
     if (idx < 0) idx = 0;
-    suppressScrollFor(300);
+    suppressScrollFor(260);
     feed.scrollTop = idx * feed.clientHeight;
     updateCurrent();
     activateCard(card);
   }
 
+  /* ── 키보드 스낼 이동 ── */
+  function stepFeed(dir) {
+    if (state.tab !== 'feed' || !backdrop.hidden) return false;
+    var vis = visibleCards();
+    if (!vis.length) return false;
+    var cur = currentCard();
+    var i = vis.indexOf(cur);
+    if (i < 0) i = 0;
+    var n = Math.max(0, Math.min(vis.length - 1, i + dir));
+    if (n === i) return false;
+    keyboardNav = true;
+    suppressScrollFor(500);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    feed.scrollTo({ top: n * feed.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
+    return true;
+  }
+
   /* ── 정보 시트 ── */
   function openSheet(card) {
     if (card) {
+      var ch = card.querySelector('.channel');
+      var mt = card.querySelector('.meta');
+      var yt = card.querySelector('.yt-open');
       sheetTitle.textContent = card.dataset.title;
-      sheetMeta.textContent = card.querySelector('.channel').textContent + ' · ' + card.querySelector('.meta').textContent;
-      sheetLink.href = 'https://www.youtube.com/watch?v=' + card.dataset.video;
+      sheetMeta.textContent = (ch ? ch.textContent : '') + ' · ' + (mt ? mt.textContent : '');
+      sheetLink.href = yt ? yt.href : ('https://www.youtube.com/watch?v=' + card.dataset.video);
     }
     backdrop.hidden = false;
     try { sheetClose.focus(); } catch (e) {}
@@ -1001,7 +1475,6 @@ a { -webkit-tap-highlight-color: transparent; }
   function closeSheet() { backdrop.hidden = true; }
   sheetClose.addEventListener('click', closeSheet);
   backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeSheet(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !backdrop.hidden) closeSheet(); });
 
   /* ── 공유 ── */
   function shareCard(card) {
@@ -1026,6 +1499,18 @@ a { -webkit-tap-highlight-color: transparent; }
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+
+    var subBtn = t.closest('.sub-btn');
+    if (subBtn) { toggleSub(subBtn.dataset.subKey); return; }
+
+    var sug = t.closest('.sug');
+    if (sug) {
+      searchInput.value = sug.dataset.q;
+      state.query = sug.dataset.q;
+      renderFeed();
+      return;
+    }
+
     var muteBtn = t.closest('.mute-btn, .sound-badge');
     if (muteBtn) {
       var mc = muteBtn.closest('.card');
@@ -1034,7 +1519,9 @@ a { -webkit-tap-highlight-color: transparent; }
     }
     var playBtn = t.closest('.play');
     if (playBtn) {
-      activateCard(playBtn.closest('.card'));
+      var pc = playBtn.closest('.card');
+      activateCard(pc);
+      if (activeCard === pc) showInfo(pc, INFO_MS);
       return;
     }
     var saveBtn = t.closest('.save-btn');
@@ -1052,6 +1539,33 @@ a { -webkit-tap-highlight-color: transparent; }
     if (shareBtn) { shareCard(shareBtn.closest('.card')); return; }
     var infoBtn = t.closest('.info-btn');
     if (infoBtn) { openSheet(infoBtn.closest('.card')); return; }
+
+    // 설명 오버레이 탭 → 다시 보이게(타이머 리셋). 영상 영역(iframe)과 분리돼 있어 재생 토글과 충돌 없음
+    var cb = t.closest('.card-bottom');
+    if (cb) {
+      if (t.closest('a, button')) return;
+      showInfo(cb.closest('.card'), INFO_MS);
+      return;
+    }
+    // 비활성 카드의 썸네일 영역 탭 → 재생 시작
+    var anyCard = t.closest('.card');
+    if (anyCard && activeCard !== anyCard && !t.closest('iframe')) {
+      activateCard(anyCard);
+      if (activeCard === anyCard) showInfo(anyCard, INFO_MS);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !backdrop.hidden) { closeSheet(); return; }
+    var t = e.target;
+    var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || (t && t.isContentEditable)) return;
+    if (!backdrop.hidden) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { if (stepFeed(1)) e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { if (stepFeed(-1)) e.preventDefault(); }
+    else if (e.key === 'Home' && state.tab === 'feed') { keyboardNav = true; feed.scrollTop = 0; e.preventDefault(); }
+    else if (e.key === 'End' && state.tab === 'feed') { keyboardNav = true; feed.scrollTop = feed.scrollHeight; e.preventDefault(); }
   });
 
   feed.addEventListener('scroll', onScroll, { passive: true });
@@ -1061,10 +1575,70 @@ a { -webkit-tap-highlight-color: transparent; }
   });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) deactivateAll();
+    else if (state.tab === 'feed') scheduleActivate();
   });
 
-  applySavedUI();
-  applyFilter();
+  /* ── feed.json / channels.json 로드 (없거나 실패해도 폴백 유지) ── */
+  function fetchJson(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error('timeout'));
+      }, timeoutMs);
+      var opts = { cache: 'no-cache' };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(j);
+      }).catch(function (err) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
+  }
+
+  function applyFeedJson(data) {
+    if (!data || !Array.isArray(data.videos) || !data.videos.length) return;
+    var list = data.videos.map(normalizeVideo);
+    videos = list;
+    document.documentElement.dataset.feedSource = 'json';
+    var note = data.sortNote || DEFAULT_SORT;
+    sortNote.textContent = note;
+    if (!channels.length || document.documentElement.dataset.channelsSource !== 'json') {
+      channels = channelsFromVideos(videos);
+    }
+    renderFeed({ keep: true });
+  }
+  function applyChannelsJson(data) {
+    if (!data || !Array.isArray(data.channels) || !data.channels.length) return;
+    channels = data.channels.map(normalizeChannel);
+    document.documentElement.dataset.channelsSource = 'json';
+    renderFeed({ keep: true });
+    if (state.tab === 'subs') renderChannels();
+  }
+  function loadJson() {
+    fetchJson('feed.json', 1500).then(applyFeedJson).catch(function () {});
+    fetchJson('channels.json', 1500).then(applyChannelsJson).catch(function () {});
+  }
+
+  /* ── 시작 ── */
+  videos = parseFallbackVideos();
+  channels = channelsFromVideos(videos);
+  document.documentElement.dataset.feedSource = 'inline';
+  sortNote.textContent = DEFAULT_SORT;
+  renderFeed();
+  loadJson();
 })();
 </script>
 </body>
