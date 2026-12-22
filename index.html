@@ -41,6 +41,16 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 
 /* ── 상단 앱바 ── */
+/* ── 풀스크린 몰입형: 상단/하단 크롬은 레이아웃을 밀지 않는 오버레이 ──
+   평소 감춰 두어 영상 카드가 100dvh 를 꽉 채우고, 위 크롬은 위에서 내려오며(translateY -100%→0),
+   탭바는 아래에서 올라온다. 크롬이 열고 닫혀도 카드 크기·스크롤 위치는 변하지 않는다. */
+.top-chrome {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  background: linear-gradient(180deg, rgba(7,8,10,.97) 0%, rgba(7,8,10,.93) 80%, rgba(7,8,10,0) 100%);
+  padding-bottom: 10px;
+  transform: translateY(-100%); transition: transform .28s ease; will-change: transform;
+}
+#app[data-chrome="shown"][data-tab="feed"] .top-chrome { transform: translateY(0); }
 .appbar { flex: none; padding: calc(9px + env(safe-area-inset-top)) 16px 5px; }
 .appbar .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .appbar h1 { margin: 0; font-size: var(--f20); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
@@ -110,10 +120,10 @@ a { -webkit-tap-highlight-color: transparent; }
 .main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
-/* 채널 검색 결과 (검색 중일 때 피드 위) */
+/* 채널 검색 결과 — 상단 크롬(검색바) 바로 밑에 겹쳐 뜨는 오버레이 (영상 영역을 밀지 않음) */
 .channel-hits {
-  flex: none; padding: 6px 12px 6px; background: var(--bg); border-bottom: 1px solid var(--line);
-  display: flex; flex-direction: column; gap: 2px; max-height: 34%; overflow-y: auto;
+  padding: 6px 12px 8px; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 2px; max-height: 40vh; overflow-y: auto;
 }
 .hits-title { margin: 0; padding: 0 4px; font-size: var(--f12); line-height: 1.2; color: var(--muted); font-weight: 600; }
 .hit { display: flex; align-items: center; gap: 10px; padding: 2px 4px; }
@@ -123,6 +133,7 @@ a { -webkit-tap-highlight-color: transparent; }
 .hit .chan-avatar { width: 32px; height: 32px; font-size: 13px; }
 
 .feed {
+  position: relative;
   flex: 1; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain;
   scrollbar-width: none; background: var(--bg); -webkit-overflow-scrolling: touch;
 }
@@ -133,16 +144,27 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 .card:focus { outline: none; }
 .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; user-select: none; }
+/* 활성 카드: 배경·썸네일은 비우고(아래 단일 플레이어 층이 비쳐 보임) UI 만 위에 얹는다.
+   카드 자체는 터치를 통과시켜 플레이어 층의 탭 영역이 받게 한다. */
+.card.is-active { z-index: 2; background: transparent; pointer-events: none; }
+.card.is-active .thumb { visibility: hidden; }
+.card.is-active .rail, .card.is-active .sound-badge { pointer-events: auto; }
+.card.is-active .card-bottom { pointer-events: auto; }
+.card.is-active .card-bottom.is-hidden { pointer-events: none; }
+/* SINGLE-PLAYER-FIX: 페이지 전체에 유튜브 iframe 은 딱 1개(#playerFrame). 이 층을 활성 카드 위로
+   옮겨 덮는다(top = 활성 카드 offsetTop, #feed 안이라 스크롤·스와이프를 따라 함께 움직인다). */
+.player-layer { position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: 1; }
 .player-frame {
-  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1;
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
   display: block; background: #000;
 }
+.player-tap { position: absolute; inset: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .shade {
   position: absolute; inset: 0; pointer-events: none; z-index: 2;
   background: linear-gradient(180deg, rgba(10,12,15,.45) 0%, rgba(10,12,15,0) 22%, rgba(10,12,15,0) 48%, rgba(10,12,15,.5) 72%, rgba(10,12,15,.86) 88%, rgba(10,12,15,.95) 100%);
 }
 .badges {
-  position: absolute; top: 14px; left: 14px; z-index: 3;
+  position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 14px; z-index: 3;
   display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
 }
 .badge-today, .badge-sub {
@@ -164,7 +186,7 @@ a { -webkit-tap-highlight-color: transparent; }
 .card.is-active .play { display: none; }
 
 .sound-badge {
-  position: absolute; top: 14px; right: 14px; z-index: 3;
+  position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 3;
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px;
   border-radius: 999px; border: 1px solid rgba(255,255,255,.38); background: rgba(14,16,19,.78);
   color: #fff; font-size: var(--f12); font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap;
@@ -175,7 +197,7 @@ a { -webkit-tap-highlight-color: transparent; }
 /* 설명 문구 오버레이 — 활성화되면 잠시 보였다가 사라짐 */
 .card-bottom {
   position: absolute; left: 0; right: 70px; bottom: 0; z-index: 3;
-  padding: 0 0 10px 14px;
+  padding: 0 0 calc(10px + env(safe-area-inset-bottom)) 14px;
   transition: opacity .4s ease, transform .4s ease;
   will-change: opacity, transform;
 }
@@ -195,7 +217,7 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 .yt-open:active { opacity: .75; }
 
-.rail { position: absolute; right: 8px; bottom: 12px; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rail { position: absolute; right: 8px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .act {
   width: 48px; min-height: 44px; padding: 6px 0; border: 0; border-radius: 12px; background: transparent;
   color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -218,7 +240,7 @@ a { -webkit-tap-highlight-color: transparent; }
 .feed .empty { height: 100%; }
 
 /* ── 채널 구독 탭 ── */
-#view-subs { overflow-y: auto; background: var(--bg); display: block; }
+#view-subs { overflow-y: auto; background: var(--bg); display: block; padding-top: env(safe-area-inset-top); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 .subs-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 8px; }
 .subs-head h2 { margin: 0; font-size: var(--f20); font-weight: 700; line-height: 1.2; }
 .subs-count { font-size: var(--f13); font-weight: 700; line-height: 1.2; color: var(--accent-ink); }
@@ -244,7 +266,7 @@ a { -webkit-tap-highlight-color: transparent; }
 .sub-btn[aria-pressed="true"] { background: #1C7A4D; border-color: #1C7A4D; color: #fff; }
 
 /* ── 저장 탭 ── */
-#view-saved { overflow-y: auto; background: var(--bg); display: block; }
+#view-saved { overflow-y: auto; background: var(--bg); display: block; padding-top: env(safe-area-inset-top); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 .saved-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px 8px; }
 .saved-head h2 { margin: 0; font-size: var(--f20); font-weight: 700; line-height: 1.2; }
 .saved-head .count { font-size: var(--f22); font-weight: 700; line-height: 1; color: var(--accent-ink); }
@@ -269,7 +291,16 @@ a { -webkit-tap-highlight-color: transparent; }
 .empty-sub { margin: 0; font-size: var(--f13); line-height: 1.3; color: var(--muted); }
 
 /* ── 하단 탭바 ── */
-.tabbar { flex: none; display: flex; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
+.tabbar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(110%); transition: transform .28s ease; will-change: transform;
+}
+#app[data-tab="feed"][data-chrome="shown"] .tabbar,
+#app[data-tab="subs"] .tabbar,
+#app[data-tab="saved"] .tabbar { transform: translateY(0); }
+#app[data-tab="subs"] .top-chrome,
+#app[data-tab="saved"] .top-chrome { transform: translateY(-100%); }
 .tab {
   flex: 1; min-height: 56px; padding: 6px 0 8px; border: 0; background: transparent; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -311,7 +342,8 @@ a { -webkit-tap-highlight-color: transparent; }
 </style>
 </head>
 <body>
-<div id="app">
+<div id="app" data-chrome="hidden" data-tab="feed">
+  <div class="top-chrome" id="topChrome">
   <header class="appbar">
     <div class="bar">
       <h1>쇼츠 큐레이션</h1>
@@ -342,10 +374,11 @@ a { -webkit-tap-highlight-color: transparent; }
       <button class="sug" type="button" data-q="푸쉬업">푸쉬업</button>
     </div>
   </div>
+  <div class="channel-hits" id="channelHits" hidden aria-label="채널 검색 결과"></div>
+  </div>
 
   <main class="main">
     <section class="view" id="view-feed" aria-label="피드">
-      <div class="channel-hits" id="channelHits" hidden aria-label="채널 검색 결과"></div>
       <div class="feed" id="feed" data-current="s01" data-filtered="false">
     <article class="card" data-id="s01" data-video="iZyofxQlJ2k" data-title="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음" data-topic="요리" data-search="솔직히 내가 만든 돼지고기 김치찌개가 제일 맛있음 다솔쿠 dasol coo 요리 김치찌개 레시피 shorts">
       <span class="badge-today">오늘의 한 개</span>
@@ -604,6 +637,10 @@ a { -webkit-tap-highlight-color: transparent; }
           <p class="empty-title" id="emptyTitle">조건에 맞는 영상이 없어요</p>
           <p class="empty-sub" id="emptySub">다른 키워드나 검색어로 찾아보세요</p>
         </div>
+        <div class="player-layer" id="playerLayer" hidden>
+          <iframe id="playerFrame" class="player-frame" title="유튜브 쇼츠 플레이어" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen frameborder="0" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="player-tap" id="playerTap" role="button" aria-label="화면을 누르면 메뉴와 설명이 보여요"></div>
+        </div>
       </div>
     </section>
 
@@ -742,7 +779,6 @@ a { -webkit-tap-highlight-color: transparent; }
   var keyboardNav = false;
   var soundOn = sess.get(SOUND_KEY) === '1';
   var activationSeq = 0;
-  var unmuteFirstTimer = null;
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -1132,6 +1168,7 @@ a { -webkit-tap-highlight-color: transparent; }
   }
   function onScroll() {
     window.requestAnimationFrame(updateCurrent);
+    if (chromeVisible && state.tab === 'feed' && Date.now() >= suppressUntil) hideChrome(); // 스와이프하면 크롬을 감춰 풀스크린 유지
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(function () {
       scrollTimer = null;
@@ -1186,138 +1223,148 @@ a { -webkit-tap-highlight-color: transparent; }
     setInfoHidden(card, false);
     infoTimer = setTimeout(function () {
       infoTimer = null;
+      if (searchBar && !searchBar.hidden) return; // 검색 중에는 설명·크롬을 유지
       if (infoCard === card) setInfoHidden(card, true);
+      if (chromeVisible) setChrome(false); // 크롬도 같은 타이머로 함께 사라진다
     }, ms == null ? INFO_MS : ms);
   }
 
-  /* ── 유튜브 iframe 재생 ──
-     SOUND-RESUME-FIX (2026-12-22): 카드 전환 시 iframe은 항상 mute=1(무음)로 로드해
-     스와이프/스크롤 직후에도 자동재생이 막히지 않게 한다. 소리 설정(soundOn)이 켜져 있으면
-     재생이 시작(상태 1)되거나 600ms 뒤 unMute를 보내고, infoDelivery.muted가 여전히 true면
-     1.5초 뒤 한 번 더 시도한다. 그래도 실패하면 mute+playVideo로 무음 재생을 이어 가고
-     배지만 표시한다(소리 선호는 유지 → 다음 카드에서 다시 시도). */
+  /* ── 유튜브 단일 플레이어 ──
+     SINGLE-PLAYER-FIX (2026-12-22): 카드마다 iframe을 새로 만들지 않는다. 페이지 전체에 유튜브
+     iframe은 딱 1개(#playerFrame, #playerLayer 안)뿐이고, 카드가 바뀌면 iframe을 지우거나 옮기지
+     않고 postMessage {event:'command', func:'loadVideoById', args:[videoId]} 로 영상만 교체한다.
+     한 개뿐인 플레이어 층을 활성 카드 위(top = 활성 카드 offsetTop)로 옮겨 덮는다. #feed 안에
+     있어서 스크롤·스와이프 중에도 활성 카드를 따라 움직이고, 비활성 카드는 썸네일만 보인다.
+     - 최초 로드만 mute=1 자동재생(크롬·iOS 공통 제약). 소리 켜기는 실제 탭(무음 배지/소리 버튼)에서만.
+     - 카드 전환 때 사용자 제스처 없이 자동 unMute를 시도하지 않는다(iOS에서 실패·정지의 원인).
+       사용자가 마지막으로 정한 소리 상태가 플레이어에 그대로 남아 다음 영상에도 이어진다:
+       소리를 켜 두면 unMute 상태로 소리 유지, 꺼 두면 mute 상태로 무음 유지.
+     - 소리를 켠 채 전환했는데 재생이 시작되지 않으면(예: iOS가 소리 켠 자동재생을 막음)
+       playVideo를 한 번 보내 보고, 1.2초 뒤에도 재생 중이 아니면 mute + playVideo로 반드시
+       재생되게 하고 '무음 재생 중 · 소리 켜기' 배지를 띄운다. 멈춘 화면으로 두지 않는다. */
+  var playerLayer = $('#playerLayer');
+  var playerFrame = $('#playerFrame');
+  var playerLoadedId = null;   // 지금 플레이어에 올라간 영상 id
+  var playerMuted = true;      // 플레이어의 실제 음소거 상태 (infoDelivery와 명령으로 갱신)
+  var switchTimers = [];
+
   function embedUrl(vid, muted) {
     var url = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&mute=' + (muted ? 1 : 0) +
-      '&playsinline=1&rel=0&loop=1&playlist=' + vid + '&enablejsapi=1';
+      '&playsinline=1&rel=0&enablejsapi=1';
     try {
       if (location.origin && location.origin !== 'null') url += '&origin=' + encodeURIComponent(location.origin);
     } catch (e) {}
     return url;
   }
-  function cancelUnmuteFirst() {
-    if (unmuteFirstTimer) { clearTimeout(unmuteFirstTimer); unmuteFirstTimer = null; }
+  function rawPost(payload) {
+    if (!playerFrame || !playerFrame.contentWindow) return;
+    try {
+      playerFrame.contentWindow.postMessage(JSON.stringify(payload), '*');
+    } catch (e) {}
   }
-  function unmuteFailedPlayMuted(card) {
-    if (activeCard !== card) return;
-    card.dataset.unmuteTried = 'done';
-    card.dataset.muted = '1';
-    postCommand(card, 'mute', []);
-    postCommand(card, 'playVideo', []); // 폴백: 무음으로 돌려도 재생은 멈추지 않게
-    syncMuteUI(card); // '무음 재생 중 · 소리 켜기' 배지 표시
-    showToast('무음으로 재생 중이에요 · 배지를 누르면 소리를 켜요');
+  function postCommand(func, args) {
+    rawPost({ event: 'command', func: func, args: args || [] });
   }
-  function requestUnmute(card, attempt) {
-    if (activeCard !== card) return;
-    if (card.dataset.muted === '0') return;
-    card.dataset.unmuteTried = String(attempt);
-    postCommand(card, 'unMute', []);
-    var seq = activationSeq;
-    setTimeout(function () {
-      if (activeCard !== card || seq !== activationSeq) return;
-      if (card.dataset.unmuteTried !== String(attempt)) return; // 사용자가 직접 조작했거나 이미 끝남
-      if (card.dataset.muted === '0') return;
-      if (attempt < 2) requestUnmute(card, attempt + 1);
-      else unmuteFailedPlayMuted(card);
-    }, 1500);
+  function postListening() {
+    rawPost({ event: 'listening', id: 'ytplayer', channel: 'widget' });
+    setTimeout(function () { rawPost({ event: 'listening', id: 'ytplayer', channel: 'widget' }); }, 400);
+    setTimeout(function () { rawPost({ event: 'listening', id: 'ytplayer', channel: 'widget' }); }, 1100);
   }
-  function startUnmute(card) {
-    if (activeCard !== card || !soundOn) return;
-    if (card.dataset.muted === '0') return;
-    if (card.dataset.unmuteTried && card.dataset.unmuteTried !== '0') return;
-    cancelUnmuteFirst();
-    requestUnmute(card, 1);
+  function clearSwitchTimers() {
+    for (var i = 0; i < switchTimers.length; i++) clearTimeout(switchTimers[i]);
+    switchTimers = [];
+  }
+  function isPlayingState(st) { return st === 1 || st === 3; }
+  function positionLayer(card) {
+    if (!playerLayer || !card) return;
+    playerLayer.style.top = card.offsetTop + 'px';
+  }
+  function forceMutedPlayback(card) {
+    // 소리 켠 채 다음 영상이 재생되지 않을 때(iOS 등): 반드시 재생되도록 무음 + playVideo 폴백
+    postCommand('mute', []);
+    postCommand('playVideo', []);
+    playerMuted = true;
+    if (activeCard === card) {
+      card.dataset.muted = '1';
+      syncMuteUI(card);
+      showToast('무음으로 재생 중이에요 · 배지를 누르면 소리를 켜요');
+    }
+  }
+  function schedulePlayChecks(card, seq, wasUnmuted) {
+    if (wasUnmuted) {
+      // 소리 켠 채 전환: 0.7초까지 재생이 시작되지 않으면 playVideo 한 번
+      switchTimers.push(setTimeout(function () {
+        if (seq !== activationSeq || activeCard !== card) return;
+        if (!isPlayingState(lastPlayerState)) postCommand('playVideo', []);
+      }, 700));
+      // 1.2초 뒤에도 재생 중이 아니면(일시정지 상태) mute + playVideo 폴백 → 반드시 재생, 배지 표시
+      // (플레이어가 아직 아무 상태도 보고하지 않은 -1 은 판단하지 않고 넘긴다)
+      switchTimers.push(setTimeout(function () {
+        if (seq !== activationSeq || activeCard !== card) return;
+        if (isPlayingState(lastPlayerState) || lastPlayerState === -1) return;
+        forceMutedPlayback(card);
+      }, 1900));
+    } else {
+      // 무음: 자동재생이 시작되지 않은 채 멈춰 있으면 한 번 더 재생 요청
+      switchTimers.push(setTimeout(function () {
+        if (seq !== activationSeq || activeCard !== card) return;
+        if (!isPlayingState(lastPlayerState)) postCommand('playVideo', []);
+      }, 1900));
+    }
+  }
+  function detachActiveCard() {
+    clearSwitchTimers();
+    if (activeCard) {
+      activeCard.classList.remove('is-active');
+      syncMuteUI(activeCard);
+      activeCard = null;
+    }
   }
   function activateCard(card) {
     if (!card || card.hidden || state.tab !== 'feed') return;
     if (activeCard === card) return;
-    deactivateAll();
+    detachActiveCard();
     activeCard = card;
-    activationSeq++;
-    cancelUnmuteFirst();
-    var vid = card.dataset.video;
+    var seq = ++activationSeq;
     lastPlayerState = -1;
-    var frame = document.createElement('iframe');
-    frame.className = 'player-frame';
-    frame.src = embedUrl(vid, true); // 항상 무음 자동재생으로 시작 → 스와이프 직후에도 반드시 재생
-    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
-    frame.setAttribute('allowfullscreen', '');
-    frame.setAttribute('frameborder', '0');
-    frame.setAttribute('title', card.dataset.title + ' — 유튜브 쇼츠');
-    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    var shade = card.querySelector('.shade');
-    card.insertBefore(frame, shade);
-    frame.addEventListener('load', function () { postListening(card); });
     card.classList.add('is-active');
-    postListening(card);
-    card.dataset.muted = '1';
-    card.dataset.unmuteTried = '0';
-    card.dataset.activatedAt = String(Date.now());
+    card.dataset.muted = playerMuted ? '1' : '0';
     syncMuteUI(card);
-    showInfo(card, INFO_MS);
-    var seq = activationSeq;
-    // 소리를 켜 둔 설정이면: 재생 상태(1)가 되거나 600ms 뒤 unMute 시도
-    if (soundOn) {
-      unmuteFirstTimer = setTimeout(function () {
-        unmuteFirstTimer = null;
-        if (activeCard !== card || seq !== activationSeq) return;
-        startUnmute(card);
-      }, 600);
+    playerLayer.hidden = false;
+    positionLayer(card);
+    var vid = card.dataset.video;
+    var wasUnmuted = !playerMuted;
+    if (!playerLoadedId) {
+      // 최초 1회만 src 로드(항상 mute=1 자동재생). 이후로는 iframe을 다시 만들거나 src 를 바꾸지 않는다.
+      playerLoadedId = vid;
+      playerMuted = true;
+      card.dataset.muted = '1';
+      syncMuteUI(card);
+      playerFrame.src = embedUrl(vid, true);
+      postListening();
+      wasUnmuted = false;
+    } else if (playerLoadedId === vid) {
+      // 같은 영상(재렌더·탭 복귀 등): 다시 로드하지 않고 이어 재생만 확인
+      if (!isPlayingState(lastPlayerState)) postCommand('playVideo', []);
+    } else {
+      // 다음 영상: iframe은 그대로 두고 영상만 교체 (플레이어의 소리/무음 상태는 그대로 유지된다)
+      playerLoadedId = vid;
+      postCommand('loadVideoById', [vid]);
     }
-    // 혹시 무음 자동재생조차 시작되지 않은 채 멈춰 있으면 한 번 더 재생 요청(사용자가 일시정지한 경우는 제외)
-    setTimeout(function () {
-      if (activeCard !== card || seq !== activationSeq) return;
-      if (lastPlayerState === 1 || lastPlayerState === 2 || lastPlayerState === 3) return;
-      postCommand(card, 'playVideo', []);
-    }, 2000);
+    schedulePlayChecks(card, seq, wasUnmuted);
+    showInfo(card, chromeVisible ? CHROME_MS : INFO_MS);
   }
   function deactivateAll() {
-    cancelUnmuteFirst();
-    var frames = document.querySelectorAll('.player-frame');
-    for (var i = 0; i < frames.length; i++) {
-      var f = frames[i];
-      if (f.parentNode) f.parentNode.removeChild(f);
+    activationSeq++;
+    clearSwitchTimers();
+    if (activeCard) {
+      activeCard.classList.remove('is-active');
+      syncMuteUI(activeCard);
     }
-    cards.forEach(function (c) {
-      if (c.classList.contains('is-active')) {
-        c.classList.remove('is-active');
-        c.dataset.muted = '1';
-        syncMuteUI(c);
-      }
-    });
     activeCard = null;
     lastPlayerState = -1;
-  }
-  function postListening(card) {
-    var send = function () {
-      if (activeCard !== card) return;
-      var fr = card.querySelector('.player-frame');
-      if (!fr || !fr.contentWindow) return;
-      try {
-        fr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytplayer', channel: 'widget' }), '*');
-      } catch (e) {}
-    };
-    send();
-    setTimeout(send, 400);
-    setTimeout(send, 1100);
-    setTimeout(send, 2300);
-  }
-  function postCommand(card, func, args) {
-    var f = card.querySelector('.player-frame');
-    if (f && f.contentWindow) {
-      try {
-        f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
-      } catch (e) {}
-    }
+    if (playerLayer) playerLayer.hidden = true;
+    if (playerLoadedId) postCommand('pauseVideo', []);
   }
   function syncMuteUI(card) {
     var active = card.classList.contains('is-active');
@@ -1335,13 +1382,14 @@ a { -webkit-tap-highlight-color: transparent; }
   }
   function setMuted(card, muted) {
     if (!card || activeCard !== card) return;
-    cancelUnmuteFirst();
+    activationSeq++; // 대기 중인 전환 확인 타이머 무효화 (사용자가 직접 조작한 상태가 우선)
+    clearSwitchTimers();
     soundOn = !muted;
     sess.set(SOUND_KEY, soundOn ? '1' : '0');
+    playerMuted = !!muted;
     card.dataset.muted = muted ? '1' : '0';
-    card.dataset.unmuteTried = 'done'; // 사용자가 직접 조작 → 자동 재시도 중단
-    postCommand(card, muted ? 'mute' : 'unMute', []);
-    if (!muted) postCommand(card, 'playVideo', []); // 탭한 자리에서 바로 소리 나는 재생이 되게
+    postCommand(muted ? 'mute' : 'unMute', []);
+    if (!muted) postCommand('playVideo', []); // 탭한 자리에서 바로 소리 나는 재생이 되게
     syncMuteUI(card);
     showToast(muted ? '무음으로 돌렸어요' : '소리를 켰어요 · 다음 영상도 소리 켜짐');
   }
@@ -1350,9 +1398,11 @@ a { -webkit-tap-highlight-color: transparent; }
     var prev = lastPlayerState;
     lastPlayerState = st;
     if (st === prev) return;
-    if (st === 1 && soundOn && activeCard.dataset.muted !== '0') {
-      // 재생 시작(스와이프 후 무음 자동재생 포함) → 바로 소리 켜기 시도
-      startUnmute(activeCard);
+    if (st === 0 && (prev === 1 || prev === 3)) {
+      // 재생 중이던 영상이 끝 → 같은 영상 반복 재생 (iframe URL의 loop/playlist 대신 JS로 처리)
+      postCommand('seekTo', [0, true]);
+      postCommand('playVideo', []);
+      return;
     }
     if (st === 2) {
       // 영상 탭으로 일시정지 → 설명 문구를 다시 보여 주고 잠시 뒤 숨김
@@ -1366,14 +1416,14 @@ a { -webkit-tap-highlight-color: transparent; }
     if (e.origin !== 'https://www.youtube.com') return;
     if (typeof e.data !== 'string') return;
     if (!activeCard) return;
-    var af = activeCard.querySelector('.player-frame');
-    if (e.source && af && e.source !== af.contentWindow) return; // 이전 카드 iframe의 늦게 도착한 메시지 무시
+    if (e.source && playerFrame && e.source !== playerFrame.contentWindow) return; // 다른 iframe의 메시지 무시
     var d;
     try { d = JSON.parse(e.data); } catch (err) { return; }
     if (!d) return;
     if (d.event === 'onStateChange' && typeof d.info === 'number') handlePlayerState(d.info);
     if (d.event === 'infoDelivery' && d.info) {
       if (typeof d.info.muted === 'boolean') {
+        playerMuted = d.info.muted;
         var m = d.info.muted ? '1' : '0';
         if (activeCard.dataset.muted !== m) {
           activeCard.dataset.muted = m;
@@ -1383,6 +1433,37 @@ a { -webkit-tap-highlight-color: transparent; }
       if (typeof d.info.playerState === 'number') handlePlayerState(d.info.playerState);
     }
   }, false);
+
+  if (playerFrame) {
+    playerFrame.addEventListener('load', function () { if (activeCard) postListening(); });
+  }
+
+  /* ── 풀스크린 몰입형: 크롬(상단 헤더·키워드·검색 + 하단 탭바 + 설명 오버레이) 표시/숨김 ──
+     평소에는 감춰 영상이 화면을 다 채우고, 영상 빈 곳을 한 번 탭하면 크롬과 설명이 나타난다.
+     몇 초 뒤 또는 다시 탭하면 사라진다. 크롬은 absolute 오버레이라 카드 크기와 스크롤
+     위치는 변하지 않는다. */
+  var CHROME_MS = 3000;
+  var app = $('#app');
+  var chromeVisible = false;
+  function setChrome(shown) {
+    chromeVisible = !!shown;
+    app.dataset.chrome = chromeVisible ? 'shown' : 'hidden';
+  }
+  function hideChrome() {
+    clearTimeout(infoTimer); infoTimer = null;
+    setChrome(false);
+    if (activeCard) setInfoHidden(activeCard, true);
+  }
+  function showChrome(card) {
+    if (state.tab !== 'feed') return;
+    setChrome(true);
+    if (card) showInfo(card, CHROME_MS); // 설명 오버레이도 함께 보이고, 같은 타이머로 같이 사라진다
+  }
+  function toggleChrome() {
+    if (state.tab !== 'feed') return;
+    if (chromeVisible) hideChrome();
+    else showChrome(activeCard);
+  }
 
   /* ── 검색 / 필터 ── */
   function runSearch() {
@@ -1436,7 +1517,9 @@ a { -webkit-tap-highlight-color: transparent; }
   /* ── 탭 ── */
   function setTab(tab) {
     state.tab = tab;
+    app.dataset.tab = tab;
     var isFeed = tab === 'feed';
+    hideChrome(); // 탭을 옮기면 크롬은 감춘다 (채널·저장 탭은 탭바를 always 보여 줌)
     if (!isFeed) {
       if (feed.clientHeight > 0) feedScroll = feed.scrollTop;
       suppressScrollFor(100);
@@ -1485,6 +1568,7 @@ a { -webkit-tap-highlight-color: transparent; }
     }
     if (!card) return;
     if (state.tab !== 'feed') setTab('feed');
+    hideChrome();
     var vis = visibleCards();
     var idx = vis.indexOf(card);
     if (idx < 0) idx = 0;
@@ -1504,6 +1588,7 @@ a { -webkit-tap-highlight-color: transparent; }
     if (i < 0) i = 0;
     var n = Math.max(0, Math.min(vis.length - 1, i + dir));
     if (n === i) return false;
+    if (chromeVisible) hideChrome();
     keyboardNav = true;
     suppressScrollFor(500);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1552,6 +1637,9 @@ a { -webkit-tap-highlight-color: transparent; }
     var t = e.target;
     if (!t || !t.closest) return;
 
+    // 영상 빈 곳(탭 영역)을 한 번 누르면 상단 크롬·탭바·설명 오버레이를 보였다가 감춘다
+    if (t.closest('#playerTap')) { toggleChrome(); return; }
+
     var subBtn = t.closest('.sub-btn');
     if (subBtn) { toggleSub(subBtn.dataset.subKey); return; }
 
@@ -1592,11 +1680,11 @@ a { -webkit-tap-highlight-color: transparent; }
     var infoBtn = t.closest('.info-btn');
     if (infoBtn) { openSheet(infoBtn.closest('.card')); return; }
 
-    // 설명 오버레이 탭 → 다시 보이게(타이머 리셋). 영상 영역(iframe)과 분리돼 있어 재생 토글과 충돌 없음
+    // 설명 오버레이 탭 → 다시 보이게(타이머 리셋). 크롬이 떠 있으면 크롬도 같은 타이머로 연장된다
     var cb = t.closest('.card-bottom');
     if (cb) {
       if (t.closest('a, button')) return;
-      showInfo(cb.closest('.card'), INFO_MS);
+      showInfo(cb.closest('.card'), chromeVisible ? CHROME_MS : INFO_MS);
       return;
     }
     // 비활성 카드의 썸네일 영역 탭 → 재생 시작
@@ -1623,6 +1711,7 @@ a { -webkit-tap-highlight-color: transparent; }
   feed.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () {
     suppressScrollFor(150);
+    positionLayer(activeCard);
     updateCurrent();
   });
   document.addEventListener('visibilitychange', function () {
