@@ -741,6 +741,8 @@ a { -webkit-tap-highlight-color: transparent; }
   var lastPlayerState = -1;
   var keyboardNav = false;
   var soundOn = sess.get(SOUND_KEY) === '1';
+  var activationSeq = 0;
+  var unmuteFirstTimer = null;
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -1188,7 +1190,12 @@ a { -webkit-tap-highlight-color: transparent; }
     }, ms == null ? INFO_MS : ms);
   }
 
-  /* ── 유튜브 iframe 재생 ── */
+  /* ── 유튜브 iframe 재생 ──
+     SOUND-RESUME-FIX (2026-12-22): 카드 전환 시 iframe은 항상 mute=1(무음)로 로드해
+     스와이프/스크롤 직후에도 자동재생이 막히지 않게 한다. 소리 설정(soundOn)이 켜져 있으면
+     재생이 시작(상태 1)되거나 600ms 뒤 unMute를 보내고, infoDelivery.muted가 여전히 true면
+     1.5초 뒤 한 번 더 시도한다. 그래도 실패하면 mute+playVideo로 무음 재생을 이어 가고
+     배지만 표시한다(소리 선호는 유지 → 다음 카드에서 다시 시도). */
   function embedUrl(vid, muted) {
     var url = 'https://www.youtube.com/embed/' + vid + '?autoplay=1&mute=' + (muted ? 1 : 0) +
       '&playsinline=1&rel=0&loop=1&playlist=' + vid + '&enablejsapi=1';
@@ -1197,17 +1204,51 @@ a { -webkit-tap-highlight-color: transparent; }
     } catch (e) {}
     return url;
   }
+  function cancelUnmuteFirst() {
+    if (unmuteFirstTimer) { clearTimeout(unmuteFirstTimer); unmuteFirstTimer = null; }
+  }
+  function unmuteFailedPlayMuted(card) {
+    if (activeCard !== card) return;
+    card.dataset.unmuteTried = 'done';
+    card.dataset.muted = '1';
+    postCommand(card, 'mute', []);
+    postCommand(card, 'playVideo', []); // 폴백: 무음으로 돌려도 재생은 멈추지 않게
+    syncMuteUI(card); // '무음 재생 중 · 소리 켜기' 배지 표시
+    showToast('무음으로 재생 중이에요 · 배지를 누르면 소리를 켜요');
+  }
+  function requestUnmute(card, attempt) {
+    if (activeCard !== card) return;
+    if (card.dataset.muted === '0') return;
+    card.dataset.unmuteTried = String(attempt);
+    postCommand(card, 'unMute', []);
+    var seq = activationSeq;
+    setTimeout(function () {
+      if (activeCard !== card || seq !== activationSeq) return;
+      if (card.dataset.unmuteTried !== String(attempt)) return; // 사용자가 직접 조작했거나 이미 끝남
+      if (card.dataset.muted === '0') return;
+      if (attempt < 2) requestUnmute(card, attempt + 1);
+      else unmuteFailedPlayMuted(card);
+    }, 1500);
+  }
+  function startUnmute(card) {
+    if (activeCard !== card || !soundOn) return;
+    if (card.dataset.muted === '0') return;
+    if (card.dataset.unmuteTried && card.dataset.unmuteTried !== '0') return;
+    cancelUnmuteFirst();
+    requestUnmute(card, 1);
+  }
   function activateCard(card) {
     if (!card || card.hidden || state.tab !== 'feed') return;
     if (activeCard === card) return;
     deactivateAll();
     activeCard = card;
+    activationSeq++;
+    cancelUnmuteFirst();
     var vid = card.dataset.video;
-    var muted = !soundOn;
     lastPlayerState = -1;
     var frame = document.createElement('iframe');
     frame.className = 'player-frame';
-    frame.src = embedUrl(vid, muted);
+    frame.src = embedUrl(vid, true); // 항상 무음 자동재생으로 시작 → 스와이프 직후에도 반드시 재생
     frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
     frame.setAttribute('allowfullscreen', '');
     frame.setAttribute('frameborder', '0');
@@ -1218,25 +1259,29 @@ a { -webkit-tap-highlight-color: transparent; }
     frame.addEventListener('load', function () { postListening(card); });
     card.classList.add('is-active');
     postListening(card);
-    card.dataset.muted = muted ? '1' : '0';
+    card.dataset.muted = '1';
+    card.dataset.unmuteTried = '0';
     card.dataset.activatedAt = String(Date.now());
     syncMuteUI(card);
     showInfo(card, INFO_MS);
-    if (!muted) {
-      setTimeout(function () {
-        if (activeCard !== card) return;
-        if (card.dataset.muted === '0' && (lastPlayerState === 2 || lastPlayerState === -1 || lastPlayerState === 5)) {
-          soundOn = false;
-          sess.set(SOUND_KEY, '0');
-          card.dataset.muted = '1';
-          postCommand(card, 'mute', []);
-          syncMuteUI(card);
-          showToast('브라우저가 소리를 막아 무음으로 재생해요');
-        }
-      }, 4000);
+    var seq = activationSeq;
+    // 소리를 켜 둔 설정이면: 재생 상태(1)가 되거나 600ms 뒤 unMute 시도
+    if (soundOn) {
+      unmuteFirstTimer = setTimeout(function () {
+        unmuteFirstTimer = null;
+        if (activeCard !== card || seq !== activationSeq) return;
+        startUnmute(card);
+      }, 600);
     }
+    // 혹시 무음 자동재생조차 시작되지 않은 채 멈춰 있으면 한 번 더 재생 요청(사용자가 일시정지한 경우는 제외)
+    setTimeout(function () {
+      if (activeCard !== card || seq !== activationSeq) return;
+      if (lastPlayerState === 1 || lastPlayerState === 2 || lastPlayerState === 3) return;
+      postCommand(card, 'playVideo', []);
+    }, 2000);
   }
   function deactivateAll() {
+    cancelUnmuteFirst();
     var frames = document.querySelectorAll('.player-frame');
     for (var i = 0; i < frames.length; i++) {
       var f = frames[i];
@@ -1290,10 +1335,13 @@ a { -webkit-tap-highlight-color: transparent; }
   }
   function setMuted(card, muted) {
     if (!card || activeCard !== card) return;
+    cancelUnmuteFirst();
     soundOn = !muted;
     sess.set(SOUND_KEY, soundOn ? '1' : '0');
     card.dataset.muted = muted ? '1' : '0';
+    card.dataset.unmuteTried = 'done'; // 사용자가 직접 조작 → 자동 재시도 중단
     postCommand(card, muted ? 'mute' : 'unMute', []);
+    if (!muted) postCommand(card, 'playVideo', []); // 탭한 자리에서 바로 소리 나는 재생이 되게
     syncMuteUI(card);
     showToast(muted ? '무음으로 돌렸어요' : '소리를 켰어요 · 다음 영상도 소리 켜짐');
   }
@@ -1302,6 +1350,10 @@ a { -webkit-tap-highlight-color: transparent; }
     var prev = lastPlayerState;
     lastPlayerState = st;
     if (st === prev) return;
+    if (st === 1 && soundOn && activeCard.dataset.muted !== '0') {
+      // 재생 시작(스와이프 후 무음 자동재생 포함) → 바로 소리 켜기 시도
+      startUnmute(activeCard);
+    }
     if (st === 2) {
       // 영상 탭으로 일시정지 → 설명 문구를 다시 보여 주고 잠시 뒤 숨김
       showInfo(activeCard, INFO_MS);
