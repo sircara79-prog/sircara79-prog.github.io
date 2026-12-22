@@ -1,0 +1,533 @@
+{
+ "generatedAt": "2026-12-22T18:39:27+09:00",
+ "channels": [
+  {
+   "channelId": "UCJBNbKgRWvXCXDiXpKdFRHw",
+   "handle": "@먹었음청년",
+   "name": "먹었음 청년",
+   "subscribers": 7170,
+   "avatar": "avatar01.jpg",
+   "url": "https://www.youtube.com/@먹었음청년"
+  },
+  {
+   "channelId": "UC7Bu26DgVoxjgGADIBOJvzQ",
+   "handle": "@레시픽픽-r3j",
+   "name": "레시픽픽",
+   "subscribers": 7010,
+   "avatar": "avatar02.jpg",
+   "url": "https://www.youtube.com/@레시픽픽-r3j"
+  },
+  {
+   "channelId": "UClFNcQYqo6IHZ_z9b19sN2A",
+   "handle": "@CookMomHome-15",
+   "name": "조리사 엄마 집밥",
+   "subscribers": 3510,
+   "avatar": "avatar03.jpg",
+   "url": "https://www.youtube.com/@CookMomHome-15"
+  },
+  {
+   "channelId": "UCFd7KBcBFoF9cewLYodA0og",
+   "handle": "@결집남레시피-ecome",
+   "name": "결국집밥은여기",
+   "subscribers": 120,
+   "avatar": "avatar04.jpg",
+   "url": "https://www.youtube.com/@결집남레시피-ecome"
+  },
+  {
+   "channelId": "UCXzUO1DdbR0qvv8fjMlanQw",
+   "handle": "@ramen_allin",
+   "name": "라면올인",
+   "subscribers": 19900,
+   "avatar": "avatar05.jpg",
+   "url": "https://www.youtube.com/@ramen_allin"
+  },
+  {
+   "channelId": "UCf8Per_JwDf-2TpjoWqXykA",
+   "handle": "@건강비결-100s",
+   "name": "건강비결",
+   "subscribers": 27500,
+   "avatar": "avatar06.jpg",
+   "url": "https://www.youtube.com/@건강비결-100s"
+  },
+  {
+   "channelId": "UC7fbKKlr3_puBA7LsfbI8Tg",
+   "handle": "@da-ham26",
+   "name": "다붕 dabung",
+   "subscribers": 21000,
+   "avatar": "avatar07.jpg",
+   "url": "https://www.youtube.com/@da-ham26"
+  },
+  {
+   "channelId": "UCg0DxEiVgVv7slJy5fC9E4g",
+   "handle": "@욱셰프",
+   "name": "욱셰프 파인다이닝",
+   "subscribers": 155000,
+   "avatar": "avatar08.jpg",
+   "url": "https://www.youtube.com/@욱셰프"
+  },
+  {
+   "channelId": "UCu5wpV21vHGOijqQAia5Vvg",
+   "handle": "@Bing_oi",
+   "name": "빙이",
+   "subscribers": 73300,
+   "avatar": "avatar09.jpg",
+   "url": "https://www.youtube.com/@Bing_oi"
+  },
+  {
+   "channelId": "UC5XuQ-xiWAB6f-qu6gJMDBQ",
+   "handle": "@heungsamsfamily",
+   "name": "흥삼이네 Heungsam's Family",
+   "subscribers": 4010000,
+   "avatar": "avatar10.jpg",
+   "url": "https://www.youtube.com/@heungsamsfamily"
+  },
+  {
+   "channelId": "UCLxBKqXfcdc9lDUJFs46fsg",
+   "handle": "@리더의한마디",
+   "name": "리더의 한마디",
+   "subscribers": 2030,
+   "avatar": "avatar11.jpg",
+   "url": "https://www.youtube.com/@리더의한마디"
+  },
+  {
+   "channelId": "UCgIKBy0VfF8xM3CXpeAXzwQ",
+   "handle": "@jisikbada",
+   "name": "지식바다",
+   "subscribers": 1200,
+   "avatar": "avatar12.jpg",
+   "url": "https://www.youtube.com/@jisikbada"
+  },
+  {
+   "channelId": "UCcozvCMJbO8VZYdRbOGpzGA",
+   "handle": "@트렌드사냥꾼머니꾼",
+   "name": "트렌드사냥꾼 머니꾼",
+   "subscribers": 778,
+   "avatar": "avatar13.jpg",
+   "url": "https://www.youtube.com/@트렌드사냥꾼머니꾼"
+  },
+  {
+   "channelId": "UCEoUzbeN79zcENk4w6oXHmA",
+   "handle": "@흐름한편",
+   "name": "흐름한편",
+   "subscribers": 4850,
+   "avatar": "avatar14.jpg",
+   "url": "https://www.youtube.com/@흐름한편"
+  },
+  {
+   "channelId": "UCrqErVCLHYfQ6k_jWQ5hFYA",
+   "handle": "@파고테크",
+   "name": "파고테크",
+   "subscribers": 10000,
+   "avatar": "avatar15.jpg",
+   "url": "https://www.youtube.com/@파고테크"
+  },
+  {
+   "channelId": "UCRihsjuXgxE5TLhu_HfKuGQ",
+   "handle": "@1분정리-o6j",
+   "name": "1분정리",
+   "subscribers": 66300,
+   "avatar": "avatar16.jpg",
+   "url": "https://www.youtube.com/@1분정리-o6j"
+  },
+  {
+   "channelId": "UCNNaSWZ3nBTxVb-go2DvLSw",
+   "handle": "@경제스타",
+   "name": "경제스타",
+   "subscribers": 95600,
+   "avatar": "avatar17.jpg",
+   "url": "https://www.youtube.com/@경제스타"
+  },
+  {
+   "channelId": "UCF4Wxdo3inmxP-Y59wXDsFw",
+   "handle": "@MBCNEWS11",
+   "name": "MBCNEWS",
+   "subscribers": 6220000,
+   "avatar": "avatar18.jpg",
+   "url": "https://www.youtube.com/@MBCNEWS11"
+  },
+  {
+   "channelId": "UCN5oT4zGJX-_H6pE5isAEeg",
+   "handle": "@군림보",
+   "name": "군림보",
+   "subscribers": 1530000,
+   "avatar": "avatar19.jpg",
+   "url": "https://www.youtube.com/@군림보"
+  },
+  {
+   "channelId": "UCbMjg2EvXs_RUGW-KrdM3pw",
+   "handle": "@SBSBiz2021",
+   "name": "SBS Biz 뉴스",
+   "subscribers": 469000,
+   "avatar": "avatar20.jpg",
+   "url": "https://www.youtube.com/@SBSBiz2021"
+  },
+  {
+   "channelId": "UC8zHwZpqECdyor_gSassOug",
+   "handle": "@하트로그1",
+   "name": "하트로그",
+   "subscribers": 1930,
+   "avatar": "avatar21.jpg",
+   "url": "https://www.youtube.com/@하트로그1"
+  },
+  {
+   "channelId": "UCbCO2_FWraGGu6P1hIScTPw",
+   "handle": "@Fishingluke01",
+   "name": "Fishingluke",
+   "subscribers": 4540,
+   "avatar": "avatar22.jpg",
+   "url": "https://www.youtube.com/@Fishingluke01"
+  },
+  {
+   "channelId": "UC73FIP0-S01ut2nnhK2JJsQ",
+   "handle": "@HanThaiCut",
+   "name": "한태한컷",
+   "subscribers": 190,
+   "avatar": "avatar23.jpg",
+   "url": "https://www.youtube.com/@HanThaiCut"
+  },
+  {
+   "channelId": "UCyYyYde5DANOApr42PmwHDQ",
+   "handle": "@곰스타낚시TV",
+   "name": "곰스타낚시TV",
+   "subscribers": 4120,
+   "avatar": "avatar24.jpg",
+   "url": "https://www.youtube.com/@곰스타낚시TV"
+  },
+  {
+   "channelId": "UCZkZblOa9OxfKyULPZY0Iug",
+   "handle": "@jumalbaram",
+   "name": "주말바람",
+   "subscribers": 1430,
+   "avatar": "avatar25.jpg",
+   "url": "https://www.youtube.com/@jumalbaram"
+  },
+  {
+   "channelId": "UCerEjlUujpD0APF1MsLjhAA",
+   "handle": "@king_paca",
+   "name": "킹파카",
+   "subscribers": 2870,
+   "avatar": "avatar26.jpg",
+   "url": "https://www.youtube.com/@king_paca"
+  },
+  {
+   "channelId": "UCBB9E2TpoxhpSTv1BMjxKjw",
+   "handle": "@dopamingtv",
+   "name": "도파밍",
+   "subscribers": 186,
+   "avatar": "avatar27.jpg",
+   "url": "https://www.youtube.com/@dopamingtv"
+  },
+  {
+   "channelId": "UCf8mtHBgqezlIK7eb09uDDw",
+   "handle": "@WildKIKI_ch",
+   "name": "와일드키키 Wild KIKI",
+   "subscribers": 35700,
+   "avatar": "avatar28.jpg",
+   "url": "https://www.youtube.com/@WildKIKI_ch"
+  },
+  {
+   "channelId": "UCnoq3hPizNIxtjkJZnnMQ-w",
+   "handle": "@쇼핑의법칙",
+   "name": "쇼핑의법칙",
+   "subscribers": 38800,
+   "avatar": "avatar29.jpg",
+   "url": "https://www.youtube.com/@쇼핑의법칙"
+  },
+  {
+   "channelId": "UCFCtZJTuJhE18k8IXwmXTYQ",
+   "handle": "@EBSDocumentary",
+   "name": "EBSDocumentary (EBS 다큐)",
+   "subscribers": 5490000,
+   "avatar": "avatar30.jpg",
+   "url": "https://www.youtube.com/@EBSDocumentary"
+  },
+  {
+   "channelId": "UCc3l8yRrqOdwXJut-WCK3yg",
+   "handle": "@미디어온-01",
+   "name": "미디어온",
+   "subscribers": 13300,
+   "avatar": "avatar31.jpg",
+   "url": "https://www.youtube.com/@미디어온-01"
+  },
+  {
+   "channelId": "UCKLjLrap0tNido1CJ7-6nZg",
+   "handle": "@youngju_fit",
+   "name": "영주핏 (Youngju Fit)",
+   "subscribers": 1390,
+   "avatar": "avatar32.jpg",
+   "url": "https://www.youtube.com/@youngju_fit"
+  },
+  {
+   "channelId": "UCEsKBh2pG-RSNPbCzVnmh8g",
+   "handle": "@musclebank",
+   "name": "근육은행",
+   "subscribers": 462,
+   "avatar": "avatar33.jpg",
+   "url": "https://www.youtube.com/@musclebank"
+  },
+  {
+   "channelId": "UCYrEe2Mi7pQ5z6tsv-Z4ueg",
+   "handle": "@kingyongko",
+   "name": "킹용코",
+   "subscribers": 383,
+   "avatar": "avatar34.jpg",
+   "url": "https://www.youtube.com/@kingyongko"
+  },
+  {
+   "channelId": "UC4jIgwiuqxhPZhpS427Banw",
+   "handle": "@BodyMSGcam",
+   "name": "바디마사지캠",
+   "subscribers": 26500,
+   "avatar": "avatar35.jpg",
+   "url": "https://www.youtube.com/@BodyMSGcam"
+  },
+  {
+   "channelId": "UCI7vthhMaAJUOH5WnW0oWJQ",
+   "handle": "@헬쭌",
+   "name": "헬쭌",
+   "subscribers": 108000,
+   "avatar": "avatar36.jpg",
+   "url": "https://www.youtube.com/@헬쭌"
+  },
+  {
+   "channelId": "UCi-IEMaGIGfxT6DAjUUd77Q",
+   "handle": "@조영재-jaeger",
+   "name": "조영재_Geniusjo",
+   "subscribers": 25000,
+   "avatar": "avatar37.jpg",
+   "url": "https://www.youtube.com/@조영재-jaeger"
+  },
+  {
+   "channelId": "UCylKR-G3O_BQVui2Pxrpciw",
+   "handle": "@real_diet__",
+   "name": "윤보통",
+   "subscribers": 88600,
+   "avatar": "avatar38.jpg",
+   "url": "https://www.youtube.com/@real_diet__"
+  },
+  {
+   "channelId": "UCow4ix1NKPl0S_3a2xTUvrg",
+   "handle": "@MuscleLog",
+   "name": "머슬로그",
+   "subscribers": 88400,
+   "avatar": "avatar39.jpg",
+   "url": "https://www.youtube.com/@MuscleLog"
+  },
+  {
+   "channelId": "UCfpaSruWW3S4dibonKXENjA",
+   "handle": "@tzuyang6145",
+   "name": "tzuyang쯔양",
+   "subscribers": 13600000,
+   "avatar": "avatar40.jpg",
+   "url": "https://www.youtube.com/@tzuyang6145"
+  },
+  {
+   "channelId": "UCoLQZ4ZClFqVPCvvjuiUSRA",
+   "handle": "@EatwithBoki",
+   "name": "문복희 Eat with Boki",
+   "subscribers": 11200000,
+   "avatar": "avatar41.jpg",
+   "url": "https://www.youtube.com/@EatwithBoki"
+  },
+  {
+   "channelId": "UC4yq3FWEWqMvFNFBsV3gbKQ",
+   "handle": "@euddeume",
+   "name": "힙으뜸",
+   "subscribers": 1820000,
+   "avatar": "avatar42.jpg",
+   "url": "https://www.youtube.com/@euddeume"
+  },
+  {
+   "channelId": "UCb-y7YXK75lcU76lyFwBDgQ",
+   "handle": "@Sangyoon",
+   "name": "[상윤쓰]Sangyoon",
+   "subscribers": 2020000,
+   "avatar": "avatar43.jpg",
+   "url": "https://www.youtube.com/@Sangyoon"
+  },
+  {
+   "channelId": "UCyn-K7rZLXjGl7VXGweIlcA",
+   "handle": "@paik_jongwon",
+   "name": "백종원 PAIK JONG WON",
+   "subscribers": 5790000,
+   "avatar": "avatar44.jpg",
+   "url": "https://www.youtube.com/@paik_jongwon"
+  },
+  {
+   "channelId": "UCgsffS7MfKL6YU3r_U3E-aA",
+   "handle": "@swab85",
+   "name": "승우아빠",
+   "subscribers": 1340000,
+   "avatar": "avatar45.jpg",
+   "url": "https://www.youtube.com/@swab85"
+  },
+  {
+   "channelId": "UCMXFSqYCTcB4iIJLwUJaBrQ",
+   "handle": "@심방골주부",
+   "name": "심방골주부 Korean Food Recipes",
+   "subscribers": 774000,
+   "avatar": "avatar46.jpg",
+   "url": "https://www.youtube.com/@심방골주부"
+  },
+  {
+   "channelId": "UCKr2QJOzd2A8STrv4JExs-Q",
+   "handle": "@dasolcoo",
+   "name": "다솔쿠 DASOL COO",
+   "subscribers": 212000,
+   "avatar": "avatar47.jpg",
+   "url": "https://www.youtube.com/@dasolcoo"
+  },
+  {
+   "channelId": "UCMc4EmuDxnHPc6pgGW-QWvQ",
+   "handle": "@Unrealscience",
+   "name": "안될과학 Unrealscience",
+   "subscribers": 1420000,
+   "avatar": "avatar48.jpg",
+   "url": "https://www.youtube.com/@Unrealscience"
+  },
+  {
+   "channelId": "UCmgRYMK5d65PbjN8qkjAUBA",
+   "handle": "@snceckie",
+   "name": "과학쿠키 [Science Cookie]",
+   "subscribers": 447000,
+   "avatar": "avatar49.jpg",
+   "url": "https://www.youtube.com/@snceckie"
+  },
+  {
+   "channelId": "UCXPeJufdBsud4FlMtPwoNfw",
+   "handle": "@F-Killa",
+   "name": "F킬라",
+   "subscribers": 108000,
+   "avatar": "avatar50.jpg",
+   "url": "https://www.youtube.com/@F-Killa"
+  },
+  {
+   "channelId": "UCsJ6RuBiTVWRX156FVbeaGg",
+   "handle": "@syukaworld",
+   "name": "슈카월드",
+   "subscribers": 3750000,
+   "avatar": "avatar51.jpg",
+   "url": "https://www.youtube.com/@syukaworld"
+  },
+  {
+   "channelId": "UChlv4GSd7OQl3js-jkLOnFA",
+   "handle": "@3protv",
+   "name": "삼프로TV 3PROTV",
+   "subscribers": 3040000,
+   "avatar": "avatar52.jpg",
+   "url": "https://www.youtube.com/@3protv"
+  },
+  {
+   "channelId": "UCdUcjkyZtf-1WJyPPiETF1g",
+   "handle": "@ITSUB",
+   "name": "ITSub잇섭",
+   "subscribers": 2840000,
+   "avatar": "avatar53.jpg",
+   "url": "https://www.youtube.com/@ITSUB"
+  },
+  {
+   "channelId": "UCMYJw-gH6-_LNQzhqfYgDbg",
+   "handle": "@BullsLab",
+   "name": "뻘짓연구소",
+   "subscribers": 510000,
+   "avatar": "avatar54.jpg",
+   "url": "https://www.youtube.com/@BullsLab"
+  },
+  {
+   "channelId": "UC_0oo0GPlDUU88ubLDnJkSQ",
+   "handle": "@Underkg",
+   "name": "UNDERkg",
+   "subscribers": 822000,
+   "avatar": "avatar55.jpg",
+   "url": "https://www.youtube.com/@Underkg"
+  },
+  {
+   "channelId": "UCFvwnuYv9hiM0pmE6sXEAtA",
+   "handle": "@낚시꾼의아내_fun",
+   "name": "1억낚시광",
+   "subscribers": 177,
+   "avatar": "avatar56.jpg",
+   "url": "https://www.youtube.com/@낚시꾼의아내_fun"
+  },
+  {
+   "channelId": "UCE2kNR6hsy-FZz1KjwDipvQ",
+   "handle": "@HIT_TV",
+   "name": "힛뜨TV",
+   "subscribers": 256000,
+   "avatar": "avatar57.jpg",
+   "url": "https://www.youtube.com/@HIT_TV"
+  },
+  {
+   "channelId": "UCsHDWlhdr8LouhFHUhjcg3Q",
+   "handle": "@ukizofishing",
+   "name": "민병진의 바다낚시",
+   "subscribers": 7780,
+   "avatar": "avatar58.jpg",
+   "url": "https://www.youtube.com/@ukizofishing"
+  },
+  {
+   "channelId": "UChku6cgDNkiIQWlyi1TgA8g",
+   "handle": "@momentfit",
+   "name": "모멘트핏 록코치",
+   "subscribers": 1200000,
+   "avatar": "avatar59.jpg",
+   "url": "https://www.youtube.com/@momentfit"
+  },
+  {
+   "channelId": "UCkvTESC-tRmoGf0FdB4FrHA",
+   "handle": "@fitnesshomeworkout",
+   "name": "권일황TV - Fitness",
+   "subscribers": 122000,
+   "avatar": "avatar60.jpg",
+   "url": "https://www.youtube.com/@fitnesshomeworkout"
+  },
+  {
+   "channelId": "UCwTeqOOcb4o64be9MnmxUUA",
+   "handle": "@sbsbiz_bigquestions",
+   "name": "빅퀘스천 Big Questions",
+   "subscribers": 793000,
+   "avatar": "avatar61.jpg",
+   "url": "https://www.youtube.com/@sbsbiz_bigquestions"
+  },
+  {
+   "channelId": "UC3hRpIQ4x5niJDwjajQSVPg",
+   "handle": "@fitvely",
+   "name": "핏블리 FITVELY",
+   "subscribers": 1420000,
+   "avatar": "avatar62.jpg",
+   "url": "https://www.youtube.com/@fitvely"
+  },
+  {
+   "channelId": "UCUj6rrhMTR9pipbAWBAMvUQ",
+   "handle": "@ChimChakMan_Official",
+   "name": "침착맨",
+   "subscribers": 3370000,
+   "avatar": "avatar63.jpg",
+   "url": "https://www.youtube.com/@ChimChakMan_Official"
+  },
+  {
+   "channelId": "UCwx6n_4OcLgzAGdty0RWCoA",
+   "handle": "@workman",
+   "name": "워크맨-Workman",
+   "subscribers": 4320000,
+   "avatar": "avatar64.jpg",
+   "url": "https://www.youtube.com/@workman"
+  },
+  {
+   "channelId": "UCiVs2pnGW5mLIc1jS2nxhjg",
+   "handle": "@kimpro828",
+   "name": "김프로KIMPRO",
+   "subscribers": 135000000,
+   "avatar": "avatar65.jpg",
+   "url": "https://www.youtube.com/@kimpro828"
+  },
+  {
+   "channelId": "UCA_hgsFzmynpv1zkvA5A7jA",
+   "handle": "@지식인사이드",
+   "name": "지식인사이드",
+   "subscribers": 4260000,
+   "avatar": "avatar66.jpg",
+   "url": "https://www.youtube.com/@지식인사이드"
+  }
+ ]
+}
